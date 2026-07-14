@@ -4,18 +4,18 @@
 import { useEffect, useMemo, useState } from "react";
 
 const COVERS = [
-  { id: 1, title: "Title One", desc: "A short description for the first piece." },
-  { id: 2, title: "Title Two", desc: "A short description for the second piece." },
-  { id: 3, title: "Title Three", desc: "A short description for the third piece." },
-  { id: 4, title: "Title Four", desc: "A short description for the fourth piece." },
-  { id: 5, title: "Title Five", desc: "A short description for the fifth piece." },
-  { id: 6, title: "Title Six", desc: "A short description for the sixth piece." },
+  { id: 1, title: "want2erase", embed: "https://open.spotify.com/embed/album/7gldbjrZSoU2VDkd8ouecm" },
+  { id: 2, title: "rush", embed: "https://open.spotify.com/embed/album/3vp4Dm9i4YvTMTbvXIJIcc" },
+  { id: 3, title: "pinky swear", embed: "https://open.spotify.com/embed/album/1oqBfT9nVCZ7c4VSHkRNvh" },
+  { id: 4, title: "Capable", embed: "https://open.spotify.com/embed/album/5mYuuPv6BC8uXfyWCrgFqw" },
+  { id: 5, title: "parasite", embed: "https://open.spotify.com/embed/album/0TcAvSe5Pp9UWA4zjRuLRW" },
+  { id: 6, title: "♡", embed: null },
 ];
 
 const SPOTIFY_URL = "https://open.spotify.com/artist/20qltu5Cnhznb1ICESm3hn";
 const TIKTOK_URL = "https://www.tiktok.com/@dontwakeangel";
 const INSTAGRAM_URL = "#";
-const EMBED_URL = "https://open.spotify.com/embed/album/7gldbjrZSoU2VDkd8ouecm";
+const WANT2ERASE_EMBED = "https://open.spotify.com/embed/album/7gldbjrZSoU2VDkd8ouecm";
 
 function seededRandom(seed: number) {
   const x = Math.sin(seed) * 10000;
@@ -73,6 +73,20 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
+function SpotifyEmbed({ src, title }: { src: string; title?: string }) {
+  return (
+    <iframe
+      src={src}
+      width="100%"
+      height="152"
+      style={{ border: "none", borderRadius: "12px" }}
+      allow="encrypted-media"
+      loading="lazy"
+      title={title || "Spotify player"}
+    />
+  );
+}
+
 function Modal({
   open,
   onClose,
@@ -102,7 +116,7 @@ function Modal({
     >
       <div className="relative max-h-[90vh] w-full max-w-xl overflow-auto rounded-2xl border-4 border-pink-200 bg-white p-1 shadow-[0_25px_60px_rgba(0,0,0,0.35)]">
         <div
-          className="rounded-xl p-6"
+          className="rounded-xl p-8"
           style={{
             border: "2px dashed #f9a8d4",
           }}
@@ -266,37 +280,35 @@ export default function GalleryWall() {
       {/* Cover modal */}
       <Modal open={selectedCover !== null} onClose={() => setSelectedCover(null)}>
         {selectedCover !== null && (
-          <div className="flex flex-col items-center gap-4 text-center">
-            <div className="aspect-[3/4] w-full max-w-xs overflow-hidden rounded-lg border-8 border-white shadow-md">
-              <CoverImage
-                src={`/cover${selectedCover + 1}.png`}
-                alt={COVERS[selectedCover].title}
-              />
-            </div>
-            <h2 className="text-2xl font-semibold text-pink-500">
-              {COVERS[selectedCover].title}
-            </h2>
-            <p className="max-w-sm text-slate-600">
-              {COVERS[selectedCover].desc}
-            </p>
+          <div className="flex w-full flex-col items-center gap-4 text-center">
+            {COVERS[selectedCover].embed ? (
+              <>
+                <div className="h-[200px] w-[150px] overflow-hidden rounded-lg border-8 border-white shadow-md">
+                  <CoverImage
+                    src={`/cover${selectedCover + 1}.png`}
+                    alt={COVERS[selectedCover].title}
+                  />
+                </div>
+                <h2 className="modal-song-title">
+                  {COVERS[selectedCover].title}
+                </h2>
+                <SpotifyEmbed
+                  src={COVERS[selectedCover].embed}
+                  title={`${COVERS[selectedCover].title} on Spotify`}
+                />
+              </>
+            ) : (
+              <div className="aspect-[3/4] w-full max-w-xs overflow-hidden rounded-lg border-8 border-white shadow-md">
+                <CoverImage src="/cover6.png" alt="heart art" />
+              </div>
+            )}
           </div>
         )}
       </Modal>
 
       {/* Music modal */}
       <Modal open={musicOpen} onClose={() => setMusicOpen(false)}>
-        <div className="w-full">
-          <iframe
-            src={EMBED_URL}
-            width="100%"
-            height="152"
-            frameBorder="0"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
-            title="Spotify player"
-            className="rounded-lg"
-          />
-        </div>
+        <SpotifyEmbed src={WANT2ERASE_EMBED} />
       </Modal>
     </section>
   );

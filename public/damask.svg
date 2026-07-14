@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <pattern id="damask" x="0" y="0" width="160" height="160" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#f2c6d4" stroke-width="2.5" opacity="0.75">
+        <path d="M80 8 C108 28 108 62 80 82 C52 62 52 28 80 8 Z"/>
+        <path d="M152 80 C128 108 94 108 80 82 C94 56 128 56 152 80 Z"/>
+        <path d="M80 152 C52 132 52 98 80 82 C108 98 108 132 80 152 Z"/>
+        <path d="M8 80 C32 56 66 56 80 82 C66 108 32 108 8 80 Z"/>
+        <path d="M80 8 Q120 40 120 80 T80 152 Q40 120 40 80 T80 8 Z" opacity="0.35"/>
+        <circle cx="80" cy="82" r="6" fill="#f2c6d4" stroke="none" opacity="0.75"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="160" height="160" fill="url(#damask)"/>
+</svg>
