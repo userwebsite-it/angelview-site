@@ -17,11 +17,31 @@ const TIKTOK_URL = "https://www.tiktok.com/@dontwakeangel";
 const INSTAGRAM_URL = "#";
 const WANT2ERASE_EMBED = "https://open.spotify.com/embed/album/7gldbjrZSoU2VDkd8ouecm";
 
-const BASEBOARD_BG =
-  "linear-gradient(to bottom, #ffffff 0%, #f3f4f6 15%, #ffffff 50%, #e5e7eb 85%, #ffffff 100%)";
+// EDIT x/y/height HERE to reposition frames
+const WALL_LAYOUT: { id: string; x: number; y: number; rotation: number; height?: number; width?: number }[] = [
+  { id: "socials", x: 50, y: 14, height: 190, rotation: 0 },
+  { id: "cover4", x: 10, y: 14, height: 210, rotation: -2 },
+  { id: "cover3", x: 90, y: 14, height: 210, rotation: 2 },
+  { id: "cover5", x: 26, y: 42, height: 220, rotation: -1.5 },
+  { id: "cover1", x: 50, y: 52, height: 300, rotation: 0 },
+  { id: "cover2", x: 74, y: 42, height: 220, rotation: 1.5 },
+  { id: "play", x: 88, y: 68, height: 190, rotation: -1 },
+  { id: "plaque", x: 12, y: 74, width: 230, rotation: 0 },
+];
 
-const FLOOR_TEXTURE =
-  "repeating-linear-gradient(135deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 14px)";
+const BASEBOARD_BG = "#ffffff";
+
+const FLOOR_TEXTURE = `repeating-linear-gradient(
+    45deg,
+    #f1e7d4 0px,
+    #f1e7d4 38px,
+    #e6dac2 38px,
+    #e6dac2 40px,
+    #f3ead9 40px,
+    #f3ead9 78px,
+    #e6dac2 78px,
+    #e6dac2 80px
+  )`;
 
 function CoverImage({ src, alt }: { src: string; alt: string }) {
   const [imgSrc, setImgSrc] = useState(src);
@@ -133,7 +153,7 @@ function Modal({
 
 function Crest() {
   return (
-    <div className="wall-crest absolute left-1/2 top-2 z-20 -translate-x-1/2">
+    <div className="wall-crest absolute left-1/2 top-2 z-20 -translate-x-1/2 text-center">
       <svg
         width="260"
         height="70"
@@ -174,6 +194,12 @@ function Crest() {
           ♡ Angel View ♡
         </text>
       </svg>
+      <p
+        className="mt-0.5 text-[10px] tracking-wide text-pink-400 md:text-xs"
+        style={{ fontFamily: "var(--font-body), 'Quicksand', sans-serif" }}
+      >
+        click the frames to hear her songs ♡
+      </p>
     </div>
   );
 }
@@ -185,179 +211,180 @@ export default function GalleryWall() {
   return (
     <section
       className="relative flex h-auto w-full flex-col px-4 py-6 md:h-screen md:min-h-[720px] md:py-10"
-      style={{
-        backgroundColor: "#f9dfe8",
-        backgroundImage: "url('/wallpaper.png')",
-        backgroundRepeat: "repeat",
-        backgroundSize: "300px",
-      }}
+      style={{ backgroundColor: "#fdf0f5" }}
     >
-      <div className="mx-auto flex h-full w-full max-w-6xl flex-col">
-        <div className="gallery-wall relative z-10 min-h-0 flex-1 overflow-hidden rounded-t-2xl shadow-inner">
+      <div
+        className="relative z-0 mx-auto flex h-full w-full max-w-6xl flex-col overflow-hidden rounded-2xl shadow-2xl"
+        style={{
+          backgroundColor: "#f9dfe8",
+          backgroundImage: "url('/wallpaper.png')",
+          backgroundRepeat: "repeat",
+          backgroundSize: "220px",
+        }}
+      >
+        {/* Wall with frames */}
+        <div className="gallery-wall pointer-events-none relative z-10 min-h-0 flex-1 overflow-hidden">
           <Crest />
 
-          {/* Frame 1 — centerpiece */}
-          <Frame
-            top="24%"
-            left="38%"
-            width="24%"
-            rotate={0}
-            ornate
-            onClick={() => setSelectedCover(0)}
-          >
-            <CoverImage src="/cover1.png" alt="Cover 1" />
-          </Frame>
+          {WALL_LAYOUT.map((item) => {
+            if (item.id === "plaque") {
+              return (
+                <Plaque
+                  key={item.id}
+                  x={item.x}
+                  y={item.y}
+                  width={item.width!}
+                  rotation={item.rotation}
+                />
+              );
+            }
 
-          {/* Frame 2 — oval upper-left */}
-          <Frame
-            top="10%"
-            left="6%"
-            width="15%"
-            rotate={-1}
-            shape="oval"
-            onClick={() => setSelectedCover(1)}
-          >
-            <CoverImage src="/cover2.png" alt="Cover 2" />
-          </Frame>
+            if (item.id === "socials") {
+              return (
+                <Frame
+                  key={item.id}
+                  x={item.x}
+                  y={item.y}
+                  height={item.height!}
+                  rotation={item.rotation}
+                  onClick={() => {}}
+                >
+                  <div className="flex h-full flex-col items-center justify-center gap-1 bg-white p-2">
+                    <a
+                      href={SPOTIFY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-400 transition-colors hover:text-pink-400"
+                      aria-label="Spotify"
+                    >
+                      <SpotifyIcon className="h-4 w-4 md:h-5 md:w-5" />
+                    </a>
+                    <a
+                      href={TIKTOK_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-400 transition-colors hover:text-pink-400"
+                      aria-label="TikTok"
+                    >
+                      <TikTokIcon className="h-4 w-4 md:h-5 md:w-5" />
+                    </a>
+                    <a
+                      href={INSTAGRAM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-400 transition-colors hover:text-pink-400"
+                      aria-label="Instagram"
+                    >
+                      <InstagramIcon className="h-4 w-4 md:h-5 md:w-5" />
+                    </a>
+                  </div>
+                </Frame>
+              );
+            }
 
-          {/* Frame 3 — oval upper-right */}
-          <Frame
-            top="8%"
-            left="80%"
-            width="14%"
-            rotate={1}
-            shape="oval"
-            onClick={() => setSelectedCover(2)}
-          >
-            <CoverImage src="/cover3.png" alt="Cover 3" />
-          </Frame>
+            if (item.id === "play") {
+              return (
+                <Frame
+                  key={item.id}
+                  x={item.x}
+                  y={item.y}
+                  height={item.height!}
+                  rotation={item.rotation}
+                  onClick={() => setMusicOpen(true)}
+                >
+                  <div className="flex h-full items-center justify-center bg-white">
+                    <button
+                      className="relative flex h-1/2 w-1/2 min-h-6 min-w-6 items-center justify-center rounded-full bg-pink-300 text-white shadow-lg transition-transform hover:scale-110"
+                      aria-label="Play music"
+                    >
+                      <span className="ml-0.5 text-[10px]">▶</span>
+                    </button>
+                  </div>
+                </Frame>
+              );
+            }
 
-          {/* Frame 4 */}
-          <Frame
-            top="42%"
-            left="5%"
-            width="17%"
-            rotate={-1.5}
-            onClick={() => setSelectedCover(3)}
-          >
-            <CoverImage src="/cover4.png" alt="Cover 4" />
-          </Frame>
+            const coverIndex = parseInt(item.id.replace("cover", ""), 10) - 1;
+            const isOval = item.id === "cover2" || item.id === "cover3" || item.id === "cover4";
+            const isOrnate = item.id === "cover1";
 
-          {/* Frame 5 — oval */}
-          <Frame
-            top="46%"
-            left="72%"
-            width="16%"
-            rotate={1}
-            shape="oval"
-            onClick={() => setSelectedCover(4)}
-          >
-            <CoverImage src="/cover5.png" alt="Cover 5" />
-          </Frame>
-
-          {/* Frame 6 */}
-          <Frame
-            top="64%"
-            left="18%"
-            width="16%"
-            rotate={-2}
-            onClick={() => setSelectedCover(5)}
-          >
-            <CoverImage src="/cover6.png" alt="Cover 6" />
-          </Frame>
-
-          {/* Socials frame */}
-          <Frame
-            top="14%"
-            left="65%"
-            width="12%"
-            rotate={0}
-            onClick={() => {}}
-          >
-            <div className="flex h-full flex-col items-center justify-center gap-2 bg-white p-2">
-              <a
-                href={SPOTIFY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 transition-colors hover:text-pink-400"
-                aria-label="Spotify"
+            return (
+              <Frame
+                key={item.id}
+                x={item.x}
+                y={item.y}
+                height={item.height!}
+                rotation={item.rotation}
+                shape={isOval ? "oval" : "rect"}
+                ornate={isOrnate}
+                badge
+                onClick={() => setSelectedCover(coverIndex)}
               >
-                <SpotifyIcon className="h-5 w-5 md:h-6 md:w-6" />
-              </a>
-              <a
-                href={TIKTOK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 transition-colors hover:text-pink-400"
-                aria-label="TikTok"
-              >
-                <TikTokIcon className="h-5 w-5 md:h-6 md:w-6" />
-              </a>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 transition-colors hover:text-pink-400"
-                aria-label="Instagram"
-              >
-                <InstagramIcon className="h-5 w-5 md:h-6 md:w-6" />
-              </a>
-            </div>
-          </Frame>
-
-          {/* Music frame */}
-          <Frame
-            top="74%"
-            left="74%"
-            width="14%"
-            rotate={2}
-            onClick={() => setMusicOpen(true)}
-          >
-            <div className="flex h-full items-center justify-center bg-white">
-              <button
-                className="relative flex h-10 w-10 items-center justify-center rounded-full bg-pink-300 text-white shadow-lg transition-transform hover:scale-110 md:h-14 md:w-14"
-                aria-label="Play music"
-              >
-                <span className="ml-0.5 text-lg md:text-xl">▶</span>
-                <span className="absolute -right-1 -top-1 text-xs md:text-sm">♥</span>
-              </button>
-            </div>
-          </Frame>
-
-          {/* Listeners plaque */}
-          <Plaque />
+                <CoverImage
+                  src={`/cover${coverIndex + 1}.png`}
+                  alt={`Cover ${coverIndex + 1}`}
+                />
+              </Frame>
+            );
+          })}
         </div>
 
         {/* Baseboard */}
         <div
-          className="h-5 w-full flex-shrink-0"
+          className="z-0 h-[14px] w-full flex-shrink-0"
           style={{
             background: BASEBOARD_BG,
-            borderTop: "1px solid rgba(236, 72, 153, 0.08)",
-            borderBottom: "1px solid rgba(236, 72, 153, 0.08)",
+            borderTop: "1px solid rgba(0, 0, 0, 0.08)",
+            boxShadow: "inset 0 2px 0 rgba(0, 0, 0, 0.06)",
           }}
         />
 
-        {/* Floor with furniture */}
+        {/* Floor */}
         <div
-          className="relative z-0 h-[120px] w-full flex-shrink-0 rounded-b-2xl md:h-[140px]"
+          className="z-0 h-[110px] w-full flex-shrink-0"
           style={{
-            backgroundColor: "#f7f3ee",
+            backgroundColor: "#f1e7d4",
             backgroundImage: FLOOR_TEXTURE,
           }}
-        >
+        />
+
+        {/* Chair */}
+        <div className="pointer-events-none absolute bottom-[110px] left-0 z-[5] hidden max-w-[11%] md:block">
           <img
             src="/chair.png"
             alt=""
-            className="pointer-events-none absolute bottom-0 left-2 z-0 h-[190px] w-auto select-none object-contain md:left-8"
+            className="h-auto max-h-[240px] w-full select-none object-bottom object-contain"
             draggable={false}
           />
+          <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
+          {/* Heart-frame sitting on the chair seat */}
+          <div className="pointer-events-auto absolute bottom-[45%] left-1/2 z-20 w-[93px] -translate-x-1/2 -rotate-5 origin-bottom">
+            <div
+              className="pointer-events-none absolute -bottom-1 left-1/2 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/10 blur-[2px]"
+              aria-hidden="true"
+            />
+            <Frame
+              x={50}
+              y={50}
+              height={120}
+              rotation={0}
+              badge
+              onClick={() => setSelectedCover(5)}
+            >
+              <CoverImage src="/cover6.png" alt="Cover 6" />
+            </Frame>
+          </div>
+        </div>
+
+        {/* Mannequin */}
+        <div className="pointer-events-none absolute bottom-[110px] right-[2%] z-[5] hidden max-w-[9%] md:block">
           <img
             src="/mannequin.png"
             alt=""
-            className="pointer-events-none absolute bottom-0 right-2 z-0 h-[210px] w-auto select-none object-contain md:right-8"
+            className="h-auto max-h-[260px] w-full select-none object-bottom object-contain"
             draggable={false}
           />
+          <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
         </div>
       </div>
 
@@ -399,36 +426,41 @@ export default function GalleryWall() {
 }
 
 function Frame({
-  top,
-  left,
+  x,
+  y,
+  height,
+  rotation,
   width,
-  rotate,
   shape = "rect",
   ornate = false,
+  badge = false,
   children,
   onClick,
 }: {
-  top: string;
-  left: string;
-  width: string;
-  rotate: number;
+  x: number;
+  y: number;
+  height?: number;
+  rotation: number;
+  width?: number;
   shape?: "rect" | "oval";
   ornate?: boolean;
+  badge?: boolean;
   children: React.ReactNode;
   onClick?: () => void;
 }) {
   const isOval = shape === "oval";
   const outerRadius = isOval ? "50%" : "4px";
+  const frameWidth = width !== undefined ? `${width}px` : `${(height ?? 200) / 1.3}px`;
 
   return (
     <div
       onClick={onClick}
-      className="gallery-item absolute cursor-pointer"
+      className="gallery-item group pointer-events-auto absolute cursor-pointer"
       style={{
-        top,
-        left,
-        width,
-        ["--item-rotate" as string]: `${rotate}deg`,
+        top: `${y}%`,
+        left: `${x}%`,
+        width: frameWidth,
+        ["--item-rotate" as string]: `${rotation}deg`,
         transformOrigin: "center center",
       }}
     >
@@ -436,22 +468,22 @@ function Frame({
         className="frame-inner relative overflow-hidden bg-white"
         style={{
           paddingBottom: "130%",
-          border: ornate ? "14px ridge #f8f8f8" : "10px ridge #f8f8f8",
+          border: ornate ? "10px ridge #f8f8f8" : "7px ridge #f8f8f8",
           boxShadow: ornate
-            ? "inset 0 0 18px rgba(0,0,0,0.18), 0 0 0 5px #d1d5db, 0 0 0 10px #f3f4f6, 0 14px 32px rgba(0,0,0,0.32)"
-            : "inset 0 0 14px rgba(0,0,0,0.15), 0 0 0 3px #d1d5db, 0 0 0 6px #f3f4f6, 0 10px 22px rgba(0,0,0,0.28)",
+            ? "inset 0 0 18px rgba(0,0,0,0.18), 0 0 0 4px #d1d5db, 0 0 0 8px #f3f4f6, 0 14px 32px rgba(0,0,0,0.32)"
+            : "inset 0 0 14px rgba(0,0,0,0.15), 0 0 0 2px #d1d5db, 0 0 0 5px #f3f4f6, 0 10px 22px rgba(0,0,0,0.28)",
           borderRadius: outerRadius,
         }}
       >
         <div
-          className={`absolute inset-0 m-2 overflow-hidden border border-white/60 bg-white ${
+          className={`absolute inset-0 m-1.5 overflow-hidden border border-white/60 bg-white ${
             isOval ? "rounded-[50%]" : "rounded-sm"
           }`}
         >
           {children}
         </div>
         <div
-          className={`pointer-events-none absolute inset-0 m-2 border-2 border-white/80 ${
+          className={`pointer-events-none absolute inset-0 m-1.5 border-2 border-white/80 ${
             isOval ? "rounded-[50%]" : "rounded-sm"
           }`}
           style={{
@@ -465,26 +497,54 @@ function Frame({
           />
         )}
       </div>
+
+      {badge && (
+        <div
+          className="pointer-events-none absolute bottom-1 right-1 z-10 flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 border-pink-300 bg-white text-pink-400 shadow-sm note-pulse"
+          aria-hidden="true"
+        >
+          <span className="text-sm leading-none">♪</span>
+        </div>
+      )}
+
+      {badge && (
+        <div
+          className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-white/90 px-2 py-1 text-xs text-pink-400 shadow group-hover:block"
+          style={{ fontFamily: "var(--font-script), cursive" }}
+        >
+          click to listen ♡
+        </div>
+      )}
     </div>
   );
 }
 
-function Plaque() {
+function Plaque({
+  x,
+  y,
+  width,
+  rotation,
+}: {
+  x: number;
+  y: number;
+  width: number;
+  rotation: number;
+}) {
   return (
     <div
-      className="gallery-item absolute cursor-default"
+      className="gallery-item pointer-events-none absolute cursor-default"
       style={{
-        top: "76%",
-        left: "39%",
-        width: "22%",
-        ["--item-rotate" as string]: "0deg",
+        top: `${y}%`,
+        left: `${x}%`,
+        width: `${width}px`,
+        ["--item-rotate" as string]: `${rotation}deg`,
         transformOrigin: "center center",
       }}
     >
       <div
-        className="plaque-inner relative overflow-hidden bg-white p-5 text-center"
+        className="plaque-inner relative overflow-hidden bg-white p-2 text-center"
         style={{
-          border: "8px solid #f8f8f8",
+          border: "5px solid #f8f8f8",
           borderStyle: "ridge",
           boxShadow:
             "inset 0 0 12px rgba(0,0,0,0.1), 0 0 0 2px #d1d5db, 0 0 0 5px #f3f4f6, 0 8px 18px rgba(0,0,0,0.22)",
@@ -492,12 +552,12 @@ function Plaque() {
         }}
       >
         <p
-          className="text-4xl font-semibold text-slate-400"
+          className="text-2xl font-semibold text-slate-400"
           style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
         >
           3,264
         </p>
-        <p className="mt-1 text-xs uppercase tracking-widest text-pink-400">
+        <p className="text-[10px] uppercase tracking-widest text-pink-400 md:text-xs">
           monthly listeners on Spotify
         </p>
       </div>
