@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 const COVERS = [
   { id: 1, title: "want2erase", embed: "https://open.spotify.com/embed/album/7gldbjrZSoU2VDkd8ouecm" },
@@ -17,15 +17,11 @@ const TIKTOK_URL = "https://www.tiktok.com/@dontwakeangel";
 const INSTAGRAM_URL = "#";
 const WANT2ERASE_EMBED = "https://open.spotify.com/embed/album/7gldbjrZSoU2VDkd8ouecm";
 
-function seededRandom(seed: number) {
-  const x = Math.sin(seed) * 10000;
-  return x - Math.floor(x);
-}
+const BASEBOARD_BG =
+  "linear-gradient(to bottom, #ffffff 0%, #f3f4f6 15%, #ffffff 50%, #e5e7eb 85%, #ffffff 100%)";
 
-function rotationFor(index: number) {
-  const r = seededRandom(index + 1);
-  return (r - 0.5) * 6; // -3 to 3 degrees
-}
+const FLOOR_TEXTURE =
+  "repeating-linear-gradient(135deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 14px)";
 
 function CoverImage({ src, alt }: { src: string; alt: string }) {
   const [imgSrc, setImgSrc] = useState(src);
@@ -135,47 +131,102 @@ function Modal({
   );
 }
 
+function Crest() {
+  return (
+    <div className="wall-crest absolute left-1/2 top-2 z-20 -translate-x-1/2">
+      <svg
+        width="260"
+        height="70"
+        viewBox="0 0 260 70"
+        role="img"
+        aria-label="Angel View crest"
+      >
+        <defs>
+          <linearGradient id="crestGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f3f4f6" />
+            <stop offset="50%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#d1d5db" />
+          </linearGradient>
+        </defs>
+        <ellipse
+          cx="130"
+          cy="35"
+          rx="120"
+          ry="28"
+          fill="url(#crestGrad)"
+          stroke="#d1d5db"
+          strokeWidth="2"
+        />
+        <path
+          d="M18 35 Q8 18 28 12 M242 35 Q252 18 232 12"
+          fill="none"
+          stroke="#d1d5db"
+          strokeWidth="1.5"
+        />
+        <text
+          x="130"
+          y="45"
+          textAnchor="middle"
+          fill="#db2777"
+          fontSize="26"
+          style={{ fontFamily: "var(--font-script), cursive" }}
+        >
+          ♡ Angel View ♡
+        </text>
+      </svg>
+    </div>
+  );
+}
+
 export default function GalleryWall() {
   const [selectedCover, setSelectedCover] = useState<number | null>(null);
   const [musicOpen, setMusicOpen] = useState(false);
 
-  const rotations = useMemo(() => COVERS.map((_, i) => rotationFor(i)), []);
-
   return (
-    <section className="relative min-h-screen w-full bg-[#fdf6f9] px-4 py-12">
-      <div className="mx-auto max-w-6xl">
-        <div
-          className="relative mx-auto w-full rounded-2xl bg-[#f8f0f3] shadow-inner"
-          style={{ height: "clamp(520px, 70vw, 760px)" }}
-        >
-          {/* Frame 1 */}
+    <section
+      className="relative flex h-auto w-full flex-col px-4 py-6 md:h-screen md:min-h-[720px] md:py-10"
+      style={{
+        backgroundColor: "#f9dfe8",
+        backgroundImage: "url('/wallpaper.png')",
+        backgroundRepeat: "repeat",
+        backgroundSize: "300px",
+      }}
+    >
+      <div className="mx-auto flex h-full w-full max-w-6xl flex-col">
+        <div className="gallery-wall relative z-10 min-h-0 flex-1 overflow-hidden rounded-t-2xl shadow-inner">
+          <Crest />
+
+          {/* Frame 1 — centerpiece */}
           <Frame
-            top="5%"
-            left="6%"
-            width="22%"
-            rotate={rotations[0]}
+            top="24%"
+            left="38%"
+            width="24%"
+            rotate={0}
+            ornate
             onClick={() => setSelectedCover(0)}
           >
             <CoverImage src="/cover1.png" alt="Cover 1" />
           </Frame>
 
-          {/* Frame 2 */}
+          {/* Frame 2 — oval upper-left */}
           <Frame
-            top="8%"
-            left="31%"
-            width="18%"
-            rotate={rotations[1]}
+            top="10%"
+            left="6%"
+            width="15%"
+            rotate={-1}
+            shape="oval"
             onClick={() => setSelectedCover(1)}
           >
             <CoverImage src="/cover2.png" alt="Cover 2" />
           </Frame>
 
-          {/* Frame 3 */}
+          {/* Frame 3 — oval upper-right */}
           <Frame
-            top="3%"
-            left="52%"
-            width="20%"
-            rotate={rotations[2]}
+            top="8%"
+            left="80%"
+            width="14%"
+            rotate={1}
+            shape="oval"
             onClick={() => setSelectedCover(2)}
           >
             <CoverImage src="/cover3.png" alt="Cover 3" />
@@ -183,21 +234,22 @@ export default function GalleryWall() {
 
           {/* Frame 4 */}
           <Frame
-            top="13%"
-            left="75%"
-            width="19%"
-            rotate={rotations[3]}
+            top="42%"
+            left="5%"
+            width="17%"
+            rotate={-1.5}
             onClick={() => setSelectedCover(3)}
           >
             <CoverImage src="/cover4.png" alt="Cover 4" />
           </Frame>
 
-          {/* Frame 5 */}
+          {/* Frame 5 — oval */}
           <Frame
             top="46%"
-            left="7%"
-            width="20%"
-            rotate={rotations[4]}
+            left="72%"
+            width="16%"
+            rotate={1}
+            shape="oval"
             onClick={() => setSelectedCover(4)}
           >
             <CoverImage src="/cover5.png" alt="Cover 5" />
@@ -205,10 +257,10 @@ export default function GalleryWall() {
 
           {/* Frame 6 */}
           <Frame
-            top="54%"
-            left="30%"
-            width="18%"
-            rotate={rotations[5]}
+            top="64%"
+            left="18%"
+            width="16%"
+            rotate={-2}
             onClick={() => setSelectedCover(5)}
           >
             <CoverImage src="/cover6.png" alt="Cover 6" />
@@ -216,13 +268,13 @@ export default function GalleryWall() {
 
           {/* Socials frame */}
           <Frame
-            top="44%"
-            left="53%"
-            width="15%"
-            rotate={rotationFor(6)}
+            top="14%"
+            left="65%"
+            width="12%"
+            rotate={0}
             onClick={() => {}}
           >
-            <div className="flex h-full flex-col items-center justify-center gap-3 bg-white p-3">
+            <div className="flex h-full flex-col items-center justify-center gap-2 bg-white p-2">
               <a
                 href={SPOTIFY_URL}
                 target="_blank"
@@ -230,7 +282,7 @@ export default function GalleryWall() {
                 className="text-slate-400 transition-colors hover:text-pink-400"
                 aria-label="Spotify"
               >
-                <SpotifyIcon className="h-7 w-7" />
+                <SpotifyIcon className="h-5 w-5 md:h-6 md:w-6" />
               </a>
               <a
                 href={TIKTOK_URL}
@@ -239,7 +291,7 @@ export default function GalleryWall() {
                 className="text-slate-400 transition-colors hover:text-pink-400"
                 aria-label="TikTok"
               >
-                <TikTokIcon className="h-7 w-7" />
+                <TikTokIcon className="h-5 w-5 md:h-6 md:w-6" />
               </a>
               <a
                 href={INSTAGRAM_URL}
@@ -248,32 +300,64 @@ export default function GalleryWall() {
                 className="text-slate-400 transition-colors hover:text-pink-400"
                 aria-label="Instagram"
               >
-                <InstagramIcon className="h-7 w-7" />
+                <InstagramIcon className="h-5 w-5 md:h-6 md:w-6" />
               </a>
             </div>
           </Frame>
 
           {/* Music frame */}
           <Frame
-            top="50%"
-            left="73%"
-            width="19%"
-            rotate={rotationFor(7)}
+            top="74%"
+            left="74%"
+            width="14%"
+            rotate={2}
             onClick={() => setMusicOpen(true)}
           >
             <div className="flex h-full items-center justify-center bg-white">
               <button
-                className="relative flex h-16 w-16 items-center justify-center rounded-full bg-pink-300 text-white shadow-lg transition-transform hover:scale-110"
+                className="relative flex h-10 w-10 items-center justify-center rounded-full bg-pink-300 text-white shadow-lg transition-transform hover:scale-110 md:h-14 md:w-14"
                 aria-label="Play music"
               >
-                <span className="ml-1 text-2xl">▶</span>
-                <span className="absolute -right-1 -top-1 text-lg">♥</span>
+                <span className="ml-0.5 text-lg md:text-xl">▶</span>
+                <span className="absolute -right-1 -top-1 text-xs md:text-sm">♥</span>
               </button>
             </div>
           </Frame>
 
           {/* Listeners plaque */}
           <Plaque />
+        </div>
+
+        {/* Baseboard */}
+        <div
+          className="h-5 w-full flex-shrink-0"
+          style={{
+            background: BASEBOARD_BG,
+            borderTop: "1px solid rgba(236, 72, 153, 0.08)",
+            borderBottom: "1px solid rgba(236, 72, 153, 0.08)",
+          }}
+        />
+
+        {/* Floor with furniture */}
+        <div
+          className="relative z-0 h-[120px] w-full flex-shrink-0 rounded-b-2xl md:h-[140px]"
+          style={{
+            backgroundColor: "#f7f3ee",
+            backgroundImage: FLOOR_TEXTURE,
+          }}
+        >
+          <img
+            src="/chair.png"
+            alt=""
+            className="pointer-events-none absolute bottom-0 left-2 z-0 h-[190px] w-auto select-none object-contain md:left-8"
+            draggable={false}
+          />
+          <img
+            src="/mannequin.png"
+            alt=""
+            className="pointer-events-none absolute bottom-0 right-2 z-0 h-[210px] w-auto select-none object-contain md:right-8"
+            draggable={false}
+          />
         </div>
       </div>
 
@@ -319,6 +403,8 @@ function Frame({
   left,
   width,
   rotate,
+  shape = "rect",
+  ornate = false,
   children,
   onClick,
 }: {
@@ -326,9 +412,14 @@ function Frame({
   left: string;
   width: string;
   rotate: number;
+  shape?: "rect" | "oval";
+  ornate?: boolean;
   children: React.ReactNode;
   onClick?: () => void;
 }) {
+  const isOval = shape === "oval";
+  const outerRadius = isOval ? "50%" : "4px";
+
   return (
     <div
       onClick={onClick}
@@ -345,22 +436,34 @@ function Frame({
         className="frame-inner relative overflow-hidden bg-white"
         style={{
           paddingBottom: "130%",
-          border: "10px solid #f8f8f8",
-          borderStyle: "ridge",
-          boxShadow:
-            "inset 0 0 14px rgba(0,0,0,0.15), 0 0 0 3px #d1d5db, 0 0 0 6px #f3f4f6, 0 10px 22px rgba(0,0,0,0.28)",
-          borderRadius: "4px",
+          border: ornate ? "14px ridge #f8f8f8" : "10px ridge #f8f8f8",
+          boxShadow: ornate
+            ? "inset 0 0 18px rgba(0,0,0,0.18), 0 0 0 5px #d1d5db, 0 0 0 10px #f3f4f6, 0 14px 32px rgba(0,0,0,0.32)"
+            : "inset 0 0 14px rgba(0,0,0,0.15), 0 0 0 3px #d1d5db, 0 0 0 6px #f3f4f6, 0 10px 22px rgba(0,0,0,0.28)",
+          borderRadius: outerRadius,
         }}
       >
-        <div className="absolute inset-0 m-2 overflow-hidden rounded-sm border border-white/60 bg-white">
+        <div
+          className={`absolute inset-0 m-2 overflow-hidden border border-white/60 bg-white ${
+            isOval ? "rounded-[50%]" : "rounded-sm"
+          }`}
+        >
           {children}
         </div>
         <div
-          className="pointer-events-none absolute inset-0 m-2 rounded-sm border-2 border-white/80"
+          className={`pointer-events-none absolute inset-0 m-2 border-2 border-white/80 ${
+            isOval ? "rounded-[50%]" : "rounded-sm"
+          }`}
           style={{
             boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.08)",
           }}
         />
+        {ornate && (
+          <div
+            className="pointer-events-none absolute inset-1 rounded-sm border border-slate-300/40"
+            style={{ borderRadius: isOval ? "50%" : "2px" }}
+          />
+        )}
       </div>
     </div>
   );
@@ -371,10 +474,10 @@ function Plaque() {
     <div
       className="gallery-item absolute cursor-default"
       style={{
-        top: "75%",
-        left: "47%",
-        width: "26%",
-        ["--item-rotate" as string]: `${rotationFor(8)}deg`,
+        top: "76%",
+        left: "39%",
+        width: "22%",
+        ["--item-rotate" as string]: "0deg",
         transformOrigin: "center center",
       }}
     >
