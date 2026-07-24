@@ -12,8 +12,8 @@ export default function FeaturedRelease() {
           <p className="section-subtitle mx-auto mt-3 max-w-lg">The newest single out now.</p>
         </div>
 
-        <div className="mt-10 grid grid-cols-[42%_1fr] items-start gap-3 lg:grid-cols-[320px_1fr] lg:gap-8">
-          <div className="relative w-full">
+        <div className="mt-10 grid grid-cols-12 items-start gap-3 lg:gap-8">
+          <div className="relative col-span-5 w-full lg:col-span-4">
             <div className="card-surface relative aspect-square overflow-hidden">
               <Image
                 src="/cover2.png"
@@ -29,7 +29,7 @@ export default function FeaturedRelease() {
             </span>
           </div>
 
-          <div className="w-full max-w-xl text-left">
+          <div className="col-span-7 w-full max-w-xl text-left lg:col-span-8">
             <h3 className="card-title mb-2 max-md:text-[1.3rem]">
               rush
             </h3>
