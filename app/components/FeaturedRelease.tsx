@@ -4,7 +4,7 @@ const SPOTIFY_EMBED = "https://open.spotify.com/embed/album/3vp4Dm9i4YvTMTbvXIJI
 
 export default function FeaturedRelease() {
   return (
-    <section className="relative z-10 bg-[#fbe7ef] px-4 py-14 lg:py-24">
+    <section className="relative z-10 bg-[#fbe7ef] px-5 py-12 lg:py-24">
       <div className="mx-auto max-w-5xl">
         <div className="mx-auto max-w-2xl text-center">
           <span className="section-label">latest release</span>
@@ -12,15 +12,15 @@ export default function FeaturedRelease() {
           <p className="section-subtitle mx-auto mt-3 max-w-lg">The newest single out now.</p>
         </div>
 
-        <div className="mt-10 flex flex-row items-start justify-center gap-8">
-          <div className="relative max-w-sm flex-shrink-0">
+        <div className="mt-10 flex flex-col items-center gap-8 md:flex-row md:items-start md:justify-center">
+          <div className="relative w-full max-w-[320px] flex-shrink-0">
             <div className="card-surface relative aspect-square overflow-hidden">
               <Image
                 src="/cover2.png"
                 alt="Rush cover"
                 fill
                 className="object-cover"
-                sizes="384px"
+                sizes="(max-width: 768px) 320px, 384px"
                 priority
               />
             </div>
@@ -29,7 +29,7 @@ export default function FeaturedRelease() {
             </span>
           </div>
 
-          <div className="w-full max-w-xl text-left">
+          <div className="w-full max-w-xl text-center md:text-left">
             <h3 className="card-title mb-2">
               Rush
             </h3>

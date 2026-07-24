@@ -12,7 +12,6 @@ import FloatingSpotify from "./components/FloatingSpotify";
 import Footer from "./components/Footer";
 import GalleryWall from "./components/GalleryWall";
 import HeroHeader from "./components/HeroHeader";
-import ScaledSection from "./components/ScaledSection";
 import SleepingAngel from "./components/SleepingAngel";
 import StatsSection from "./components/StatsSection";
 import TopSongs from "./components/TopSongs";
@@ -43,27 +42,13 @@ export default function Home() {
         <HeroHeader />
         <GalleryWall />
         <div id="room-end" aria-hidden="true" />
-        <ScaledSection desktopWidth={1024} bgClass="bg-[#fbe7ef]">
-          <FeaturedRelease />
-        </ScaledSection>
-        <ScaledSection desktopWidth={1024} bgClass="bg-[#fffafc]">
-          <TopSongs />
-        </ScaledSection>
-        <ScaledSection desktopWidth={1152} bgClass="bg-[#fbe7ef]">
-          <Discography />
-        </ScaledSection>
-        <ScaledSection desktopWidth={896} bgClass="bg-[#fffafc]">
-          <StatsSection />
-        </ScaledSection>
-        <ScaledSection desktopWidth={672} bgClass="bg-[#fbe7ef]">
-          <About />
-        </ScaledSection>
-        <ScaledSection desktopWidth={576} bgClass="bg-[#fffafc]">
-          <Contact />
-        </ScaledSection>
-        <ScaledSection desktopWidth={672} bgClass="bg-[#fdeef4]">
-          <Footer />
-        </ScaledSection>
+        <FeaturedRelease />
+        <TopSongs />
+        <Discography />
+        <StatsSection />
+        <About />
+        <Contact />
+        <Footer />
       </main>
       <SleepingAngel />
       <FloatingSpotify />

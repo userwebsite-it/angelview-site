@@ -2,9 +2,9 @@ const VERGE_URL = "https://verge-studio-one.vercel.app";
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 bg-[#fdeef4] px-4 pb-16 pt-8">
-      <div className="relative z-10 mx-auto max-w-2xl">
-        <p className="body-text text-center text-[#8a8288]">
+    <footer className="relative z-10 bg-[#fdeef4] px-5 py-12">
+      <div className="relative z-10 mx-auto w-full max-w-2xl text-center">
+        <p className="body-text text-[#8a8288]">
           made with ♡ by{" "}
           <a
             href={VERGE_URL}

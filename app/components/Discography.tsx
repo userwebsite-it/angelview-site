@@ -63,7 +63,7 @@ const RELEASES = [
 
 export default function Discography() {
   return (
-    <section className="relative z-10 bg-[#fbe7ef] px-4 py-14 lg:py-24">
+    <section className="relative z-10 bg-[#fbe7ef] px-5 py-12 lg:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <span className="section-label">discography</span>
@@ -71,7 +71,7 @@ export default function Discography() {
           <p className="section-subtitle mx-auto mt-3 max-w-lg">A collection of singles, albums, and hidden gems.</p>
         </div>
 
-        <div className="mt-10 grid grid-cols-4 gap-6">
+        <div className="mt-10 grid grid-cols-2 gap-6 max-[479px]:grid-cols-1 lg:grid-cols-4">
           {RELEASES.map((release) => (
             <div
               key={release.title}
@@ -90,7 +90,7 @@ export default function Discography() {
                       alt={`${release.title} cover`}
                       fill
                       className="object-cover transition duration-300 group-hover:scale-105"
-                      sizes="25vw"
+                      sizes="(max-width: 479px) 100vw, (max-width: 1023px) 50vw, 25vw"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-[#f5c6d6]">
@@ -113,7 +113,7 @@ export default function Discography() {
                   href={release.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-[44px] items-center rounded-full text-sm font-medium text-[#e0568c] ring-1 ring-[#f5c6d6] transition-colors hover:bg-[#e0568c] hover:text-white"
+                  className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-full text-sm font-medium text-[#e0568c] ring-1 ring-[#f5c6d6] transition-colors hover:bg-[#e0568c] hover:text-white md:min-h-[44px] md:w-auto"
                 >
                   listen →
                 </a>

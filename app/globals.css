@@ -25,6 +25,11 @@ body {
   overflow-x: hidden;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 body {
   background-color: #fdeef4;
   color: #3d3a3c;
@@ -49,6 +54,24 @@ body {
 @media (min-width: 1024px) {
   .section-title {
     font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .section-title {
+    font-size: 1.9rem;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .body-text {
+    font-size: 16px;
   }
 }
 

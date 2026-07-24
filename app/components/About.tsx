@@ -2,8 +2,8 @@ import LaceDivider from "./LaceDivider";
 
 export default function About() {
   return (
-    <section className="relative z-10 bg-[#fbe7ef] px-4 py-14 lg:py-24">
-      <div className="relative z-10 mx-auto max-w-2xl text-center">
+    <section className="relative z-10 bg-[#fbe7ef] px-5 py-12 lg:py-24">
+      <div className="relative z-10 mx-auto w-full max-w-full text-center md:max-w-2xl">
         <span className="section-label">meet the artist</span>
         <h2 className="section-title mt-2">about angel ♡</h2>
 
