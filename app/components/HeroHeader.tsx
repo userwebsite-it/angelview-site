@@ -1,10 +1,10 @@
 const SPARKLES = [
-  { top: "15%", left: "18%", color: "text-pink-300", delay: "0s", size: "text-lg" },
-  { top: "22%", left: "78%", color: "text-slate-300", delay: "0.4s", size: "text-sm" },
-  { top: "8%", left: "65%", color: "text-pink-400", delay: "0.8s", size: "text-base" },
-  { top: "70%", left: "25%", color: "text-slate-300", delay: "1.2s", size: "text-sm" },
-  { top: "65%", left: "72%", color: "text-pink-300", delay: "1.6s", size: "text-lg" },
-  { top: "40%", left: "88%", color: "text-pink-200", delay: "2s", size: "text-xs" },
+  { top: "15%", left: "18%", color: "#f5c6d6", delay: "0s", size: "clamp(0.65rem, 2.2vw, 1.125rem)" },
+  { top: "22%", left: "78%", color: "#8a8288", delay: "0.4s", size: "clamp(0.55rem, 1.8vw, 0.875rem)" },
+  { top: "8%", left: "65%", color: "#e0568c", delay: "0.8s", size: "clamp(0.65rem, 2.2vw, 1rem)" },
+  { top: "70%", left: "25%", color: "#8a8288", delay: "1.2s", size: "clamp(0.55rem, 1.8vw, 0.875rem)" },
+  { top: "65%", left: "72%", color: "#f5c6d6", delay: "1.6s", size: "clamp(0.65rem, 2.2vw, 1.125rem)" },
+  { top: "40%", left: "88%", color: "#fadde6", delay: "2s", size: "clamp(0.5rem, 1.5vw, 0.75rem)" },
 ];
 
 export default function HeroHeader() {
@@ -14,17 +14,17 @@ export default function HeroHeader() {
         {SPARKLES.map((s, i) => (
           <span
             key={i}
-            className={`sparkle absolute ${s.color} ${s.size}`}
-            style={{ top: s.top, left: s.left, animationDelay: s.delay }}
+            className="sparkle absolute"
+            style={{ top: s.top, left: s.left, animationDelay: s.delay, fontSize: s.size, color: s.color }}
           >
             ✦
           </span>
         ))}
-        <h1 className="hero-title font-script text-5xl leading-tight tracking-wide bg-gradient-to-b from-slate-100 via-white to-slate-400 bg-clip-text text-transparent sm:text-6xl md:text-7xl lg:text-[5rem]">
+        <h1 className="hero-title font-script text-[2.6rem] leading-tight tracking-wide text-[#3d3a3c] sm:text-6xl md:text-7xl lg:text-[5rem]">
           Angel View
         </h1>
       </div>
-      <p className="mt-4 text-xs uppercase tracking-[0.3em] text-pink-400 sm:text-sm">
+      <p className="mt-4 text-sm uppercase tracking-[0.3em] text-[#e0568c]">
         music & artwork ♡
       </p>
     </section>

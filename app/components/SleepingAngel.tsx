@@ -22,7 +22,7 @@ export default function SleepingAngel() {
       <span className="relative">
         <span className="text-2xl">{awake ? "😳" : "😴"}</span>
         {!awake && (
-          <span className="zzz pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-medium text-slate-400">
+          <span className="zzz pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 text-sm font-medium text-slate-400">
             zzz
           </span>
         )}

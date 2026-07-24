@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8dce4;
-  --foreground: #171717;
+  --background: #fdfaf8;
+  --foreground: #3d3a3c;
+  --color-primary: #e0568c;
+  --color-soft: #f5c6d6;
+  --color-muted: #8a8288;
+  --color-charcoal: #3d3a3c;
+  --color-surface: #ffffff;
+  --color-border: #f0e4e8;
 }
 
 @theme inline {
@@ -14,17 +20,73 @@
   --font-body: var(--font-quicksand);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1a0f14;
-    --foreground: #ededed;
+body {
+  background-color: #fdfaf8;
+  color: #3d3a3c;
+  font-family: var(--font-body), 'Quicksand', Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.section-label {
+  font-family: var(--font-body), 'Quicksand', sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a8288;
+}
+
+.section-title {
+  font-family: var(--font-script), cursive;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: #3d3a3c;
+}
+
+@media (min-width: 1024px) {
+  .section-title {
+    font-size: 2.75rem;
   }
 }
 
-body {
-  background-color: #fdf0f5;
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.section-subtitle {
+  font-family: var(--font-body), 'Quicksand', sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #8a8288;
+}
+
+.card-title {
+  font-family: var(--font-script), cursive;
+  font-size: 1.25rem;
+  color: #3d3a3c;
+}
+
+.body-text {
+  font-family: var(--font-body), 'Quicksand', sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #3d3a3c;
+}
+
+.meta-label {
+  font-family: var(--font-body), 'Quicksand', sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a8288;
+}
+
+.card-surface {
+  border-radius: 16px;
+  border: 1px solid #f0e4e8;
+  background-color: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card-surface:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .modal-song-title {
@@ -90,9 +152,9 @@ body {
   .gallery-wall {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.75rem !important;
+    gap: 1.25rem !important;
     height: auto !important;
-    padding: 3.5rem 0.75rem 1rem !important;
+    padding: 3.5rem 0.75rem 1.5rem !important;
   }
 
   .gallery-wall > .gallery-item {
@@ -100,7 +162,7 @@ body {
     top: auto !important;
     left: auto !important;
     width: 100% !important;
-    transform: none !important;
+    transform: rotate(var(--item-rotate, 0deg)) !important;
   }
 
   .gallery-wall > .wall-crest {

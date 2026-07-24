@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Great_Vibes, Quicksand } from "next/font/google";
 import "./globals.css";
 
@@ -26,6 +26,11 @@ const quicksand = Quicksand({
 export const metadata: Metadata = {
   title: "Angel View ♡ music & artwork",
   description: "the official site of angel view — music and artwork made with love.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({

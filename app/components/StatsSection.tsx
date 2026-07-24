@@ -48,14 +48,11 @@ function StatCard({
   const count = useCountUp(value, 2000, start);
 
   return (
-    <div className="flex-1 rounded-xl border-t-4 border-slate-300 bg-white p-6 text-center shadow-md">
-      <p
-        className="text-5xl font-semibold text-slate-400"
-        style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-      >
+    <div className="card-surface flex-1 p-6 text-center">
+      <p className="text-5xl font-semibold text-[#3d3a3c]">
         {count.toLocaleString()}
       </p>
-      <p className="mt-2 text-xs uppercase tracking-widest text-pink-400">
+      <p className="meta-label mt-2 text-[#8a8288]">
         {label}
       </p>
     </div>
@@ -85,8 +82,13 @@ export default function StatsSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative z-10 px-4 py-16 sm:py-20">
-      <div className="mx-auto flex max-w-4xl flex-col gap-6 md:flex-row">
+    <section ref={sectionRef} className="relative z-10 bg-[#fdfaf8] px-4 py-14 lg:py-24">
+      <div className="mx-auto max-w-2xl text-center">
+        <span className="section-label">by the numbers</span>
+        <h2 className="section-title mt-2">angel&apos;s reach</h2>
+        <p className="section-subtitle mx-auto mt-3 max-w-lg">streams, followers, and releases so far.</p>
+      </div>
+      <div className="mx-auto mt-10 flex max-w-4xl flex-col gap-6 md:flex-row">
         {STATS.map((stat) => (
           <StatCard
             key={stat.label}

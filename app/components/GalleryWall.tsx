@@ -1,7 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+
+import MazeGame from "./MazeGame";
 
 const COVERS = [
   { id: 1, title: "want2erase", embed: "https://open.spotify.com/embed/album/7gldbjrZSoU2VDkd8ouecm" },
@@ -19,14 +21,14 @@ const WANT2ERASE_EMBED = "https://open.spotify.com/embed/album/7gldbjrZSoU2VDkd8
 
 // EDIT x/y/height HERE to reposition frames
 const WALL_LAYOUT: { id: string; x: number; y: number; rotation: number; height?: number; width?: number }[] = [
-  { id: "socials", x: 50, y: 14, height: 190, rotation: 0 },
-  { id: "cover4", x: 10, y: 14, height: 210, rotation: -2 },
-  { id: "cover3", x: 90, y: 14, height: 210, rotation: 2 },
-  { id: "cover5", x: 26, y: 42, height: 220, rotation: -1.5 },
-  { id: "cover1", x: 50, y: 52, height: 300, rotation: 0 },
-  { id: "cover2", x: 74, y: 42, height: 220, rotation: 1.5 },
-  { id: "play", x: 88, y: 68, height: 190, rotation: -1 },
-  { id: "plaque", x: 12, y: 74, width: 230, rotation: 0 },
+  { id: "socials", x: 30, y: 16, height: 135, rotation: 0 },
+  { id: "cover4", x: 84, y: 16, height: 150, rotation: 2 },
+  { id: "cover3", x: 72, y: 38, height: 150, rotation: 1 },
+  { id: "cover5", x: 22, y: 18, height: 150, rotation: -2 },
+  { id: "cover2", x: 24, y: 45, height: 155, rotation: -1.5 },
+  { id: "cover1", x: 50, y: 42, height: 210, rotation: 0 },
+  { id: "play", x: 82, y: 62, height: 135, rotation: -1 },
+  { id: "plaque", x: 42, y: 80, width: 200, rotation: 0 },
 ];
 
 const BASEBOARD_BG = "#ffffff";
@@ -125,21 +127,16 @@ function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-4"
       onClick={(e) => {
         if (e.currentTarget === e.target) onClose();
       }}
     >
-      <div className="relative max-h-[90vh] w-full max-w-xl overflow-auto rounded-2xl border-4 border-pink-200 bg-white p-1 shadow-[0_25px_60px_rgba(0,0,0,0.35)]">
-        <div
-          className="rounded-xl p-8"
-          style={{
-            border: "2px dashed #f9a8d4",
-          }}
-        >
+      <div className="card-surface relative max-h-[88vh] w-full max-w-[92vw] overflow-auto p-1 sm:max-w-xl">
+        <div className="rounded-2xl p-5 sm:p-8">
           <button
             onClick={onClose}
-            className="absolute right-4 top-3 text-2xl text-pink-300 transition-colors hover:text-pink-500"
+            className="absolute right-3 top-3 flex min-h-[44px] min-w-[44px] items-center justify-center text-2xl text-[#f5c6d6] transition-colors hover:text-[#e0568c]"
             aria-label="Close"
           >
             ♡
@@ -163,9 +160,9 @@ function Crest() {
       >
         <defs>
           <linearGradient id="crestGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#f3f4f6" />
-            <stop offset="50%" stopColor="#ffffff" />
-            <stop offset="100%" stopColor="#d1d5db" />
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="50%" stopColor="#fdfaf8" />
+            <stop offset="100%" stopColor="#f5c6d6" />
           </linearGradient>
         </defs>
         <ellipse
@@ -174,20 +171,20 @@ function Crest() {
           rx="120"
           ry="28"
           fill="url(#crestGrad)"
-          stroke="#d1d5db"
+          stroke="#f0e4e8"
           strokeWidth="2"
         />
         <path
           d="M18 35 Q8 18 28 12 M242 35 Q252 18 232 12"
           fill="none"
-          stroke="#d1d5db"
+          stroke="#f0e4e8"
           strokeWidth="1.5"
         />
         <text
           x="130"
           y="45"
           textAnchor="middle"
-          fill="#db2777"
+          fill="#e0568c"
           fontSize="26"
           style={{ fontFamily: "var(--font-script), cursive" }}
         >
@@ -195,7 +192,7 @@ function Crest() {
         </text>
       </svg>
       <p
-        className="mt-0.5 text-[10px] tracking-wide text-pink-400 md:text-xs"
+        className="mt-0.5 text-sm tracking-wide text-[#8a8288]"
         style={{ fontFamily: "var(--font-body), 'Quicksand', sans-serif" }}
       >
         click the frames to hear her songs ♡
@@ -207,23 +204,26 @@ function Crest() {
 export default function GalleryWall() {
   const [selectedCover, setSelectedCover] = useState<number | null>(null);
   const [musicOpen, setMusicOpen] = useState(false);
+  const [gameOpen, setGameOpen] = useState(false);
+  const closeGame = useCallback(() => setGameOpen(false), []);
 
   return (
     <section
-      className="relative flex h-auto w-full flex-col px-4 py-6 md:h-screen md:min-h-[720px] md:py-10"
-      style={{ backgroundColor: "#fdf0f5" }}
+      className="relative flex h-auto w-full flex-col px-4 py-6 md:py-10"
     >
       <div
-        className="relative z-0 mx-auto flex h-full w-full max-w-6xl flex-col overflow-hidden rounded-2xl shadow-2xl"
+        className="relative z-0 mx-auto flex h-auto min-h-[520px] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-[#fdfaf8] shadow-2xl md:min-h-[640px]"
         style={{
-          backgroundColor: "#f9dfe8",
           backgroundImage: "url('/wallpaper.png')",
           backgroundRepeat: "repeat",
-          backgroundSize: "220px",
+          backgroundSize: "240px 400px",
         }}
       >
+        {/* Soft wallpaper overlay */}
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-[#fdfaf8]/25" aria-hidden="true" />
+
         {/* Wall with frames */}
-        <div className="gallery-wall pointer-events-none relative z-10 min-h-0 flex-1 overflow-hidden">
+        <div className="gallery-wall pointer-events-none relative z-10 min-h-[280px] flex-1 overflow-hidden md:min-h-0">
           <Crest />
 
           {WALL_LAYOUT.map((item) => {
@@ -254,7 +254,7 @@ export default function GalleryWall() {
                       href={SPOTIFY_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-slate-400 transition-colors hover:text-pink-400"
+                      className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
                       aria-label="Spotify"
                     >
                       <SpotifyIcon className="h-4 w-4 md:h-5 md:w-5" />
@@ -263,7 +263,7 @@ export default function GalleryWall() {
                       href={TIKTOK_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-slate-400 transition-colors hover:text-pink-400"
+                      className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
                       aria-label="TikTok"
                     >
                       <TikTokIcon className="h-4 w-4 md:h-5 md:w-5" />
@@ -272,7 +272,7 @@ export default function GalleryWall() {
                       href={INSTAGRAM_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-slate-400 transition-colors hover:text-pink-400"
+                      className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
                       aria-label="Instagram"
                     >
                       <InstagramIcon className="h-4 w-4 md:h-5 md:w-5" />
@@ -294,10 +294,10 @@ export default function GalleryWall() {
                 >
                   <div className="flex h-full items-center justify-center bg-white">
                     <button
-                      className="relative flex h-1/2 w-1/2 min-h-6 min-w-6 items-center justify-center rounded-full bg-pink-300 text-white shadow-lg transition-transform hover:scale-110"
+                      className="relative flex h-1/2 w-1/2 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#e0568c] text-white shadow-lg transition-transform hover:scale-110"
                       aria-label="Play music"
                     >
-                      <span className="ml-0.5 text-[10px]">▶</span>
+                      <span className="ml-0.5 text-sm">▶</span>
                     </button>
                   </div>
                 </Frame>
@@ -331,17 +331,15 @@ export default function GalleryWall() {
 
         {/* Baseboard */}
         <div
-          className="z-0 h-[14px] w-full flex-shrink-0"
+          className="z-0 h-[10px] w-full flex-shrink-0 md:h-[14px]"
           style={{
             background: BASEBOARD_BG,
-            borderTop: "1px solid rgba(0, 0, 0, 0.08)",
-            boxShadow: "inset 0 2px 0 rgba(0, 0, 0, 0.06)",
           }}
         />
 
         {/* Floor */}
         <div
-          className="z-0 h-[110px] w-full flex-shrink-0"
+          className="z-0 h-[90px] w-full flex-shrink-0 md:h-[110px]"
           style={{
             backgroundColor: "#f1e7d4",
             backgroundImage: FLOOR_TEXTURE,
@@ -349,7 +347,7 @@ export default function GalleryWall() {
         />
 
         {/* Chair */}
-        <div className="pointer-events-none absolute bottom-[110px] left-0 z-[5] hidden max-w-[11%] md:block">
+        <div className="pointer-events-none absolute bottom-[90px] left-0 z-[5] hidden max-w-[18%] sm:bottom-[100px] sm:block sm:max-w-[14%] md:bottom-[110px] md:max-w-[11%]">
           <img
             src="/chair.png"
             alt=""
@@ -377,7 +375,7 @@ export default function GalleryWall() {
         </div>
 
         {/* Mannequin */}
-        <div className="pointer-events-none absolute bottom-[110px] right-[2%] z-[5] hidden max-w-[9%] md:block">
+        <div className="pointer-events-none absolute bottom-[90px] right-[2%] z-[5] hidden max-w-[15%] sm:bottom-[100px] sm:block sm:max-w-[11%] md:bottom-[110px] md:max-w-[9%]">
           <img
             src="/mannequin.png"
             alt=""
@@ -385,6 +383,35 @@ export default function GalleryWall() {
             draggable={false}
           />
           <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
+        </div>
+
+        {/* Arcade cabinet */}
+        <div className="pointer-events-auto absolute bottom-[90px] left-[4%] z-[6] block max-h-[150px] max-w-[34%] sm:bottom-[100px] sm:left-[8%] sm:max-h-[190px] sm:max-w-[28%] md:bottom-[110px] md:left-[14%] md:max-h-[230px] md:max-w-[22%] group">
+          <div className="relative h-full w-auto transition-transform duration-300 ease-out group-hover:scale-[1.04]">
+            <img
+              src="/arcade.png"
+              alt="Arcade cabinet"
+              className="h-auto max-h-[230px] w-auto select-none object-bottom object-contain"
+              draggable={false}
+            />
+            <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[70%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
+            <div
+              className="pointer-events-none absolute top-[18%] left-1/2 z-20 h-[22%] w-[54%] -translate-x-1/2 rounded-sm bg-pink-400/20 animate-pulse shadow-[0_0_14px_rgba(236,72,153,0.65)] blur-[1px]"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -top-10 left-1/2 z-30 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-white/95 px-2 py-1 text-sm text-pink-400 shadow group-hover:block"
+              style={{ fontFamily: "var(--font-script), cursive" }}
+            >
+              play angel&apos;s maze ♡
+            </div>
+          </div>
+          <button
+            type="button"
+            className="absolute inset-0 cursor-pointer"
+            aria-label="Play angel's maze"
+            onClick={() => setGameOpen(true)}
+          />
         </div>
       </div>
 
@@ -421,6 +448,8 @@ export default function GalleryWall() {
       <Modal open={musicOpen} onClose={() => setMusicOpen(false)}>
         <SpotifyEmbed src={WANT2ERASE_EMBED} />
       </Modal>
+
+      <MazeGame open={gameOpen} onClose={closeGame} />
     </section>
   );
 }
@@ -449,8 +478,8 @@ function Frame({
   onClick?: () => void;
 }) {
   const isOval = shape === "oval";
-  const outerRadius = isOval ? "50%" : "4px";
   const frameWidth = width !== undefined ? `${width}px` : `${(height ?? 200) / 1.3}px`;
+  const aspectRatio = width !== undefined && height !== undefined ? width / height : 1 / 1.3;
 
   return (
     <div
@@ -464,35 +493,39 @@ function Frame({
         transformOrigin: "center center",
       }}
     >
+      {/* Outer frame */}
       <div
-        className="frame-inner relative overflow-hidden bg-white"
+        className="frame-inner frame-outer relative flex overflow-hidden bg-[#f8f8f8]"
         style={{
-          paddingBottom: "130%",
-          border: ornate ? "10px ridge #f8f8f8" : "7px ridge #f8f8f8",
+          aspectRatio,
+          padding: "14px",
+          border: ornate ? "8px solid #d1d5db" : "6px solid #d1d5db",
+          borderRadius: isOval ? "50%" : "4px",
           boxShadow: ornate
-            ? "inset 0 0 18px rgba(0,0,0,0.18), 0 0 0 4px #d1d5db, 0 0 0 8px #f3f4f6, 0 14px 32px rgba(0,0,0,0.32)"
-            : "inset 0 0 14px rgba(0,0,0,0.15), 0 0 0 2px #d1d5db, 0 0 0 5px #f3f4f6, 0 10px 22px rgba(0,0,0,0.28)",
-          borderRadius: outerRadius,
+            ? "inset 0 0 10px rgba(0,0,0,0.12), 0 0 0 4px #f3f4f6, 0 14px 32px rgba(0,0,0,0.32)"
+            : "inset 0 0 8px rgba(0,0,0,0.10), 0 0 0 2px #f3f4f6, 0 10px 22px rgba(0,0,0,0.28)",
         }}
       >
+        {/* Inner mat */}
         <div
-          className={`absolute inset-0 m-1.5 overflow-hidden border border-white/60 bg-white ${
-            isOval ? "rounded-[50%]" : "rounded-sm"
-          }`}
-        >
-          {children}
-        </div>
-        <div
-          className={`pointer-events-none absolute inset-0 m-1.5 border-2 border-white/80 ${
-            isOval ? "rounded-[50%]" : "rounded-sm"
-          }`}
+          className="frame-mat relative flex-1 overflow-hidden bg-white"
           style={{
-            boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.08)",
+            padding: "10px",
+            borderRadius: isOval ? "50%" : "2px",
           }}
-        />
+        >
+          <div
+            className={`frame-image relative h-full w-full overflow-hidden ${
+              isOval ? "rounded-[50%]" : "rounded-sm"
+            }`}
+            style={{ width: "100%", height: "100%" }}
+          >
+            {children}
+          </div>
+        </div>
         {ornate && (
           <div
-            className="pointer-events-none absolute inset-1 rounded-sm border border-slate-300/40"
+            className="pointer-events-none absolute inset-3 rounded-sm border border-slate-300/40"
             style={{ borderRadius: isOval ? "50%" : "2px" }}
           />
         )}
@@ -509,7 +542,7 @@ function Frame({
 
       {badge && (
         <div
-          className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-white/90 px-2 py-1 text-xs text-pink-400 shadow group-hover:block"
+          className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-white/90 px-2 py-1 text-sm text-pink-400 shadow group-hover:block"
           style={{ fontFamily: "var(--font-script), cursive" }}
         >
           click to listen ♡
@@ -557,7 +590,7 @@ function Plaque({
         >
           3,264
         </p>
-        <p className="text-[10px] uppercase tracking-widest text-pink-400 md:text-xs">
+        <p className="text-sm uppercase tracking-widest text-pink-400">
           monthly listeners on Spotify
         </p>
       </div>
