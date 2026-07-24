@@ -42,12 +42,13 @@ export default function DollhouseIntro({ onEnter }: DollhouseIntroProps) {
       }}
       aria-label="Dollhouse entrance"
     >
-      <svg
-        className="h-auto max-h-[80vh] w-full min-w-[300px] max-w-[80vw]"
-        viewBox="0 0 600 700"
-        preserveAspectRatio="xMidYMid meet"
-        aria-hidden="true"
-      >
+      <div className="relative w-full min-w-[300px] max-w-[80vw]">
+        <svg
+          className="pointer-events-none block h-auto max-h-[80vh] w-full"
+          viewBox="0 0 600 700"
+          preserveAspectRatio="xMidYMid meet"
+          aria-hidden="true"
+        >
         <defs>
           <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#fdf7f2" />
@@ -172,54 +173,6 @@ export default function DollhouseIntro({ onEnter }: DollhouseIntroProps) {
           <ellipse cx="300" cy="682" rx="16" ry="5" />
         </g>
 
-        {/* 3D hinged door */}
-        <foreignObject x="252" y="415" width="96" height="205">
-          <div className="h-full w-full" style={{ perspective: "800px" }}>
-            <button
-              type="button"
-              onClick={enter}
-              onMouseEnter={() => setHovered(true)}
-              onMouseLeave={() => setHovered(false)}
-              className="relative h-full w-full overflow-visible border-0 outline-none"
-              style={{
-                background: "linear-gradient(135deg, #c07a94 0%, #a55d78 100%)",
-                borderRadius: "2px",
-                boxShadow:
-                  "inset -6px 0 10px rgba(0,0,0,0.15), 2px 2px 8px rgba(0,0,0,0.2)",
-                transform: `rotateY(${doorAngle}deg)`,
-                transformOrigin: "left center",
-                transformStyle: "preserve-3d",
-                transition: "transform 500ms ease-out",
-                cursor: "pointer",
-              }}
-              aria-label="Enter site"
-            >
-              <div className="absolute left-[10%] top-[8%] h-[34%] w-[80%] rounded-sm bg-[#9e5c76] opacity-30" />
-              <div className="absolute left-[10%] top-[52%] h-[40%] w-[80%] rounded-sm bg-[#9e5c76] opacity-30" />
-              <div className="absolute right-[10%] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-[#fff8f5] shadow-sm" />
-              <div className="absolute left-1/2 top-[32%] -translate-x-1/2">
-                <div
-                  className="text-2xl text-pink-300"
-                  style={{
-                    textShadow: "0 1px 2px rgba(0,0,0,0.15)",
-                    fontFamily: "Georgia, serif",
-                  }}
-                >
-                  ♡
-                </div>
-                <div className="mx-auto mt-[2px] h-[10px] w-[2px] bg-pink-300 opacity-70" />
-              </div>
-            </button>
-          </div>
-        </foreignObject>
-
-        {/* come in label */}
-        <foreignObject x="210" y="340" width="180" height="60">
-          <div className="animate-pulse text-center text-[15px] text-pink-500 sm:text-lg md:text-2xl" style={{ fontFamily: "var(--font-script), cursive" }}>
-            come in ♡
-          </div>
-        </foreignObject>
-
         {/* sparkles near the door gap */}
         <g opacity={exiting ? 0.2 : 0.7} fill="#ffe9c9">
           <text x="355" y="520" fontSize="10" style={{ fontFamily: "serif" }}>✦</text>
@@ -227,6 +180,68 @@ export default function DollhouseIntro({ onEnter }: DollhouseIntroProps) {
           <text x="340" y="565" fontSize="9" style={{ fontFamily: "serif" }}>✦</text>
         </g>
       </svg>
+
+        {/* 3D hinged door overlay */}
+        <div
+          className="pointer-events-auto absolute z-10"
+          style={{
+            left: "42%",
+            top: "59.3%",
+            width: "16%",
+            height: "29.3%",
+            perspective: "800px",
+          }}
+        >
+          <button
+            type="button"
+            onClick={enter}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            className="relative h-full w-full overflow-visible border-0 outline-none"
+            style={{
+              background: "linear-gradient(135deg, #c07a94 0%, #a55d78 100%)",
+              borderRadius: "2px",
+              boxShadow:
+                "inset -6px 0 10px rgba(0,0,0,0.15), 2px 2px 8px rgba(0,0,0,0.2)",
+              transform: `rotateY(${doorAngle}deg)`,
+              transformOrigin: "left center",
+              transformStyle: "preserve-3d",
+              transition: "transform 500ms ease-out",
+              cursor: "pointer",
+            }}
+            aria-label="Enter site"
+          >
+            <div className="absolute left-[10%] top-[8%] h-[34%] w-[80%] rounded-sm bg-[#9e5c76] opacity-30" />
+            <div className="absolute left-[10%] top-[52%] h-[40%] w-[80%] rounded-sm bg-[#9e5c76] opacity-30" />
+            <div className="absolute right-[10%] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-[#fff8f5] shadow-sm" />
+            <div className="absolute left-1/2 top-[32%] -translate-x-1/2">
+              <div
+                className="text-2xl text-pink-300"
+                style={{
+                  textShadow: "0 1px 2px rgba(0,0,0,0.15)",
+                  fontFamily: "Georgia, serif",
+                }}
+              >
+                ♡
+              </div>
+              <div className="mx-auto mt-[2px] h-[10px] w-[2px] bg-pink-300 opacity-70" />
+            </div>
+          </button>
+        </div>
+
+        {/* come in label */}
+        <div
+          className="pointer-events-none absolute z-10 animate-pulse text-center text-[15px] text-pink-500 sm:text-lg md:text-2xl"
+          style={{
+            left: "35%",
+            top: "48.6%",
+            width: "30%",
+            fontFamily: "var(--font-script), cursive",
+          }}
+        >
+          come in ♡
+        </div>
+      </div>
 
       <button
         type="button"

@@ -274,7 +274,7 @@ function MobileRoom({
             <div className="pointer-events-none absolute inset-0 z-[1] bg-[#fff0f5]/25" aria-hidden="true" />
 
             {/* Wall with frames */}
-            <div className="gallery-wall pointer-events-none relative z-10 min-h-0 flex-1 overflow-hidden">
+            <div className="gallery-wall pointer-events-none relative z-10 min-h-0 flex-1 overflow-hidden pt-8">
               <Crest />
 
               {WALL_LAYOUT.map((item) => {
