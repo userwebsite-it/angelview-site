@@ -223,7 +223,7 @@ function PetalCanvas({ className, intro }: { className?: string; intro?: boolean
       canvas!.height = h * dpr;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = w < 768 ? 50 : 120;
+      const targetCount = w < 768 ? 40 : 120;
       const count = intro ? Math.floor(targetCount * 0.4) : targetCount;
       petalsRef.current = Array.from({ length: count }, () => createPetal(w, h));
 

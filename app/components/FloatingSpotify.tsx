@@ -27,7 +27,7 @@ export default function FloatingSpotify() {
       href={SPOTIFY_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-5 left-5 z-50 flex min-h-[44px] max-w-[calc(100vw-2.5rem)] items-center rounded-full bg-[#e0568c] px-5 py-2.5 text-sm font-medium text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#c84a78]"
+      className="fixed bottom-5 left-5 z-50 flex min-h-[48px] max-w-[calc(100vw-2.5rem)] items-center rounded-full bg-[#e0568c] px-5 py-2.5 text-[15px] font-medium text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#c84a78] md:text-sm"
     >
       listen on spotify ♡
     </a>

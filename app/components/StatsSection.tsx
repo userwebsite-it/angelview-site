@@ -82,11 +82,11 @@ export default function StatsSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative z-10 bg-[#fdfaf8] px-4 py-14 lg:py-24">
+    <section ref={sectionRef} className="relative z-10 bg-[#fffafc] px-5 py-12 lg:py-24">
       <div className="mx-auto max-w-2xl text-center">
         <span className="section-label">by the numbers</span>
         <h2 className="section-title mt-2">angel&apos;s reach</h2>
-        <p className="section-subtitle mx-auto mt-3 max-w-lg">streams, followers, and releases so far.</p>
+        <p className="section-subtitle mx-auto mt-3 max-w-lg">Streams, followers, and releases so far.</p>
       </div>
       <div className="mx-auto mt-10 flex max-w-4xl flex-col gap-6 md:flex-row">
         {STATS.map((stat) => (

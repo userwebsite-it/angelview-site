@@ -127,20 +127,20 @@ function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black/60 p-5 backdrop-blur-sm"
       onClick={(e) => {
         if (e.currentTarget === e.target) onClose();
       }}
     >
-      <div className="card-surface relative max-h-[88vh] w-full max-w-[92vw] overflow-auto p-1 sm:max-w-xl">
-        <div className="rounded-2xl p-5 sm:p-8">
-          <button
-            onClick={onClose}
-            className="absolute right-3 top-3 flex min-h-[44px] min-w-[44px] items-center justify-center text-2xl text-[#f5c6d6] transition-colors hover:text-[#e0568c]"
-            aria-label="Close"
-          >
-            ♡
-          </button>
+      <div className="card-surface relative max-h-[85vh] w-full max-w-[92vw] overflow-auto rounded-2xl p-5 sm:max-w-xl">
+        <button
+          onClick={onClose}
+          className="absolute right-3 top-3 z-20 flex min-h-[48px] min-w-[48px] items-center justify-center text-2xl text-[#f5c6d6] transition-colors hover:text-[#e0568c]"
+          aria-label="Close"
+        >
+          ♡
+        </button>
+        <div className="rounded-2xl p-5 pt-10 sm:p-8 sm:pt-12">
           {children}
         </div>
       </div>
@@ -192,7 +192,7 @@ function Crest() {
         </text>
       </svg>
       <p
-        className="mt-0.5 text-sm tracking-wide text-[#8a8288]"
+        className="mt-0.5 text-[15px] tracking-wide text-[#8a8288] md:text-sm"
         style={{ fontFamily: "var(--font-body), 'Quicksand', sans-serif" }}
       >
         click the frames to hear her songs ♡
@@ -212,15 +212,21 @@ export default function GalleryWall() {
       className="relative flex h-auto w-full flex-col px-4 py-6 md:py-10"
     >
       <div
-        className="relative z-0 mx-auto flex h-auto min-h-[520px] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-[#fdfaf8] shadow-2xl md:min-h-[640px]"
-        style={{
-          backgroundImage: "url('/wallpaper.png')",
-          backgroundRepeat: "repeat",
-          backgroundSize: "240px 400px",
-        }}
+        className="relative z-0 mx-auto hidden h-auto min-h-[520px] w-full max-w-6xl flex-col overflow-hidden rounded-2xl shadow-2xl md:flex md:min-h-[640px]"
       >
-        {/* Soft wallpaper overlay */}
-        <div className="pointer-events-none absolute inset-0 z-[1] bg-[#fdfaf8]/25" aria-hidden="true" />
+        {/* Saturated wallpaper layer */}
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            backgroundImage: "url('/wallpaper.png')",
+            backgroundRepeat: "repeat",
+            backgroundSize: "240px 400px",
+            filter: "saturate(1.2)",
+          }}
+          aria-hidden="true"
+        />
+        {/* Soft pink wallpaper overlay */}
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-[#fff0f5]/25" aria-hidden="true" />
 
         {/* Wall with frames */}
         <div className="gallery-wall pointer-events-none relative z-10 min-h-[280px] flex-1 overflow-hidden md:min-h-0">
@@ -415,6 +421,219 @@ export default function GalleryWall() {
         </div>
       </div>
 
+      {/* Mobile room layout */}
+      <div className="relative z-0 mx-auto flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl shadow-2xl md:hidden">
+        {/* Saturated wallpaper layer */}
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            backgroundImage: "url('/wallpaper.png')",
+            backgroundRepeat: "repeat",
+            backgroundSize: "240px 400px",
+            filter: "saturate(1.2)",
+          }}
+          aria-hidden="true"
+        />
+        {/* Soft pink wallpaper overlay */}
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-[#fff0f5]/25" aria-hidden="true" />
+
+        {/* Stacked frames */}
+        <div className="relative z-10 flex flex-col items-center gap-5 px-5 py-10">
+          <p
+            className="text-center text-[15px] text-[#8a8288]"
+            style={{ fontFamily: "var(--font-body), 'Quicksand', sans-serif" }}
+          >
+            tap a frame to listen ♡
+          </p>
+
+          <Frame
+            stacked
+            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
+            x={50}
+            y={50}
+            height={210}
+            rotation={-2}
+            shape="rect"
+            ornate
+            badge
+            onClick={() => setSelectedCover(0)}
+          >
+            <CoverImage src="/cover1.png" alt="Cover 1" />
+          </Frame>
+
+          <Frame
+            stacked
+            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
+            x={50}
+            y={50}
+            height={155}
+            rotation={2}
+            shape="oval"
+            badge
+            onClick={() => setSelectedCover(1)}
+          >
+            <CoverImage src="/cover2.png" alt="Cover 2" />
+          </Frame>
+
+          <Frame
+            stacked
+            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
+            x={50}
+            y={50}
+            height={150}
+            rotation={-2}
+            shape="oval"
+            badge
+            onClick={() => setSelectedCover(2)}
+          >
+            <CoverImage src="/cover3.png" alt="Cover 3" />
+          </Frame>
+
+          <Frame
+            stacked
+            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
+            x={50}
+            y={50}
+            height={150}
+            rotation={2}
+            shape="oval"
+            badge
+            onClick={() => setSelectedCover(3)}
+          >
+            <CoverImage src="/cover4.png" alt="Cover 4" />
+          </Frame>
+
+          <Frame
+            stacked
+            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
+            x={50}
+            y={50}
+            height={150}
+            rotation={-2}
+            shape="rect"
+            badge
+            onClick={() => setSelectedCover(4)}
+          >
+            <CoverImage src="/cover5.png" alt="Cover 5" />
+          </Frame>
+
+          <Frame
+            stacked
+            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
+            x={50}
+            y={50}
+            height={120}
+            rotation={2}
+            shape="rect"
+            badge
+            onClick={() => setSelectedCover(5)}
+          >
+            <CoverImage src="/cover6.png" alt="Cover 6" />
+          </Frame>
+
+          <Frame
+            stacked
+            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
+            x={50}
+            y={50}
+            height={135}
+            rotation={0}
+            onClick={() => {}}
+          >
+            <div className="flex h-full flex-row items-center justify-center gap-3 bg-white p-2">
+              <a
+                href={SPOTIFY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                aria-label="Spotify"
+              >
+                <SpotifyIcon className="h-5 w-5" />
+              </a>
+              <a
+                href={TIKTOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                aria-label="TikTok"
+              >
+                <TikTokIcon className="h-5 w-5" />
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                aria-label="Instagram"
+              >
+                <InstagramIcon className="h-5 w-5" />
+              </a>
+            </div>
+          </Frame>
+
+          <Frame
+            stacked
+            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
+            x={50}
+            y={50}
+            height={135}
+            rotation={0}
+            onClick={() => setMusicOpen(true)}
+          >
+            <div className="flex h-full items-center justify-center bg-white">
+              <button
+                type="button"
+                className="relative flex h-1/2 w-1/2 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#e0568c] text-white shadow-lg transition-transform hover:scale-110"
+                aria-label="Play music"
+              >
+                <span className="ml-0.5 text-[15px]">▶</span>
+              </button>
+            </div>
+          </Frame>
+
+          <div className="w-[68vw] max-w-[320px]">
+            <Plaque x={50} y={50} width={200} rotation={0} stacked />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setGameOpen(true)}
+            className="w-[45vw] max-w-[220px]"
+            aria-label="Play angel's maze"
+          >
+            <div className="relative transition-transform duration-300 ease-out hover:scale-[1.04]">
+              <img
+                src="/arcade.png"
+                alt="Arcade cabinet"
+                className="h-auto w-full select-none object-bottom object-contain"
+                draggable={false}
+              />
+              <div
+                className="pointer-events-none absolute top-[18%] left-1/2 z-20 h-[22%] w-[54%] -translate-x-1/2 rounded-sm bg-pink-400/20 animate-pulse shadow-[0_0_14px_rgba(236,72,153,0.65)] blur-[1px]"
+                aria-hidden="true"
+              />
+            </div>
+          </button>
+        </div>
+
+        {/* Baseboard */}
+        <div
+          className="z-0 h-[10px] w-full flex-shrink-0"
+          style={{
+            background: BASEBOARD_BG,
+          }}
+        />
+
+        {/* Floor */}
+        <div
+          className="z-0 h-[90px] w-full flex-shrink-0"
+          style={{
+            backgroundColor: "#f1e7d4",
+            backgroundImage: FLOOR_TEXTURE,
+          }}
+        />
+      </div>
+
       {/* Cover modal */}
       <Modal open={selectedCover !== null} onClose={() => setSelectedCover(null)}>
         {selectedCover !== null && (
@@ -463,6 +682,8 @@ function Frame({
   shape = "rect",
   ornate = false,
   badge = false,
+  stacked = false,
+  stackedClassName = "",
   children,
   onClick,
 }: {
@@ -474,12 +695,77 @@ function Frame({
   shape?: "rect" | "oval";
   ornate?: boolean;
   badge?: boolean;
+  stacked?: boolean;
+  stackedClassName?: string;
   children: React.ReactNode;
   onClick?: () => void;
 }) {
   const isOval = shape === "oval";
   const frameWidth = width !== undefined ? `${width}px` : `${(height ?? 200) / 1.3}px`;
   const aspectRatio = width !== undefined && height !== undefined ? width / height : 1 / 1.3;
+
+  if (stacked) {
+    return (
+      <div
+        onClick={onClick}
+        className={`group pointer-events-auto relative cursor-pointer ${stackedClassName}`}
+        style={{ transformOrigin: "center center" }}
+      >
+        <div
+          className="frame-inner frame-outer relative flex w-full overflow-hidden bg-[#f8f8f8]"
+          style={{
+            aspectRatio,
+            padding: "14px",
+            border: ornate ? "8px solid #d1d5db" : "6px solid #d1d5db",
+            borderRadius: isOval ? "50%" : "4px",
+            boxShadow: ornate
+              ? "inset 0 0 10px rgba(0,0,0,0.12), 0 0 0 4px #f3f4f6, 0 14px 32px rgba(0,0,0,0.32)"
+              : "inset 0 0 8px rgba(0,0,0,0.10), 0 0 0 2px #f3f4f6, 0 10px 22px rgba(0,0,0,0.28)",
+          }}
+        >
+          <div
+            className="frame-mat relative flex-1 overflow-hidden bg-white"
+            style={{
+              padding: "10px",
+              borderRadius: isOval ? "50%" : "2px",
+            }}
+          >
+            <div
+              className={`frame-image relative h-full w-full overflow-hidden ${
+                isOval ? "rounded-[50%]" : "rounded-sm"
+              }`}
+            >
+              {children}
+            </div>
+          </div>
+          {ornate && (
+            <div
+              className="pointer-events-none absolute inset-3 rounded-sm border border-slate-300/40"
+              style={{ borderRadius: isOval ? "50%" : "2px" }}
+            />
+          )}
+        </div>
+
+        {badge && (
+          <div
+            className="pointer-events-none absolute bottom-1 right-1 z-10 flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 border-pink-300 bg-white text-pink-400 shadow-sm note-pulse"
+            aria-hidden="true"
+          >
+            <span className="text-sm leading-none">♪</span>
+          </div>
+        )}
+
+        {badge && (
+          <div
+            className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-white/90 px-2 py-1 text-sm text-pink-400 shadow group-hover:block md:block"
+            style={{ fontFamily: "var(--font-script), cursive" }}
+          >
+            click to listen ♡
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div
@@ -557,12 +843,41 @@ function Plaque({
   y,
   width,
   rotation,
+  stacked = false,
 }: {
   x: number;
   y: number;
   width: number;
   rotation: number;
+  stacked?: boolean;
 }) {
+  const content = (
+    <div
+      className="plaque-inner relative overflow-hidden bg-white p-2 text-center"
+      style={{
+        border: "5px solid #f8f8f8",
+        borderStyle: "ridge",
+        boxShadow:
+          "inset 0 0 12px rgba(0,0,0,0.1), 0 0 0 2px #d1d5db, 0 0 0 5px #f3f4f6, 0 8px 18px rgba(0,0,0,0.22)",
+        borderRadius: "4px",
+      }}
+    >
+      <p
+        className="text-2xl font-semibold text-slate-400"
+        style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+      >
+        3,264
+      </p>
+      <p className="text-[15px] uppercase tracking-widest text-pink-400 md:text-sm">
+        monthly listeners on Spotify
+      </p>
+    </div>
+  );
+
+  if (stacked) {
+    return <div className="w-full">{content}</div>;
+  }
+
   return (
     <div
       className="gallery-item pointer-events-none absolute cursor-default"
@@ -574,26 +889,7 @@ function Plaque({
         transformOrigin: "center center",
       }}
     >
-      <div
-        className="plaque-inner relative overflow-hidden bg-white p-2 text-center"
-        style={{
-          border: "5px solid #f8f8f8",
-          borderStyle: "ridge",
-          boxShadow:
-            "inset 0 0 12px rgba(0,0,0,0.1), 0 0 0 2px #d1d5db, 0 0 0 5px #f3f4f6, 0 8px 18px rgba(0,0,0,0.22)",
-          borderRadius: "4px",
-        }}
-      >
-        <p
-          className="text-2xl font-semibold text-slate-400"
-          style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-        >
-          3,264
-        </p>
-        <p className="text-sm uppercase tracking-widest text-pink-400">
-          monthly listeners on Spotify
-        </p>
-      </div>
+      {content}
     </div>
   );
 }

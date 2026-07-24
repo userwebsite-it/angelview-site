@@ -43,7 +43,7 @@ export default function DollhouseIntro({ onEnter }: DollhouseIntroProps) {
       aria-label="Dollhouse entrance"
     >
       <svg
-        className="h-auto max-h-[78vh] w-full max-w-[88vw]"
+        className="h-auto max-h-[80vh] w-full min-w-[300px] max-w-[80vw]"
         viewBox="0 0 600 700"
         preserveAspectRatio="xMidYMid meet"
         aria-hidden="true"
@@ -215,7 +215,7 @@ export default function DollhouseIntro({ onEnter }: DollhouseIntroProps) {
 
         {/* come in label */}
         <foreignObject x="210" y="340" width="180" height="60">
-          <div className="animate-pulse text-center text-sm text-pink-500 sm:text-lg md:text-2xl" style={{ fontFamily: "var(--font-script), cursive" }}>
+          <div className="animate-pulse text-center text-[15px] text-pink-500 sm:text-lg md:text-2xl" style={{ fontFamily: "var(--font-script), cursive" }}>
             come in ♡
           </div>
         </foreignObject>
@@ -231,7 +231,7 @@ export default function DollhouseIntro({ onEnter }: DollhouseIntroProps) {
       <button
         type="button"
         onClick={enter}
-        className="absolute bottom-4 right-4 flex min-h-[44px] min-w-[44px] items-center justify-end text-sm text-slate-400 transition-colors hover:text-pink-400 sm:bottom-6 sm:right-6"
+        className="absolute bottom-4 right-4 flex min-h-[44px] min-w-[44px] items-center justify-end text-[15px] text-slate-400 transition-colors hover:text-pink-400 sm:bottom-6 sm:right-6 sm:text-base"
       >
         skip →
       </button>

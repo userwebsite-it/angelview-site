@@ -9,7 +9,7 @@ const SPARKLES = [
 
 export default function HeroHeader() {
   return (
-    <section className="relative z-10 flex h-[40vh] min-h-[260px] w-full flex-col items-center justify-center px-4">
+    <section className="relative z-10 flex h-[40vh] min-h-[260px] w-full flex-col items-center justify-center bg-[#fce7ef] px-4">
       <div className="relative">
         {SPARKLES.map((s, i) => (
           <span
@@ -20,11 +20,14 @@ export default function HeroHeader() {
             ✦
           </span>
         ))}
-        <h1 className="hero-title font-script text-[2.6rem] leading-tight tracking-wide text-[#3d3a3c] sm:text-6xl md:text-7xl lg:text-[5rem]">
+        <h1
+          className="hero-title font-script text-[2.4rem] leading-tight tracking-wide text-[#d94f86] sm:text-6xl md:text-7xl lg:text-[5rem]"
+          style={{ textShadow: "0 0 18px rgba(217, 79, 134, 0.35)" }}
+        >
           Angel View
         </h1>
       </div>
-      <p className="mt-4 text-sm uppercase tracking-[0.3em] text-[#e0568c]">
+      <p className="mt-4 text-[0.8rem] uppercase tracking-[0.15em] text-[#e0568c]">
         music & artwork ♡
       </p>
     </section>

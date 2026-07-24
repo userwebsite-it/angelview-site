@@ -716,15 +716,15 @@ function MazeGame({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-2 backdrop-blur-sm sm:p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black/60 p-5 backdrop-blur-sm"
       onClick={(e) => {
         if (e.currentTarget === e.target) onClose();
       }}
     >
-      <div className="relative flex max-h-[95vh] w-full max-w-[92vw] flex-col items-center overflow-auto rounded-2xl border-4 border-pink-100 bg-white p-3 shadow-2xl sm:max-w-3xl sm:p-6">
+      <div className="relative flex max-h-[85vh] w-full max-w-[92vw] flex-col items-center overflow-auto rounded-2xl border-4 border-pink-100 bg-white p-5 shadow-2xl sm:max-w-3xl">
         <button
           onClick={onClose}
-          className="absolute right-2 top-2 z-20 flex min-h-[44px] min-w-[44px] items-center justify-center text-2xl text-pink-300 transition-colors hover:text-pink-500 sm:right-4 sm:top-3"
+          className="absolute right-3 top-3 z-20 flex min-h-[48px] min-w-[48px] items-center justify-center text-2xl text-pink-300 transition-colors hover:text-pink-500"
           aria-label="Close"
         >
           ♡
@@ -732,15 +732,15 @@ function MazeGame({
 
         <button
           onClick={() => setMuted((m) => !m)}
-          className="absolute left-2 top-2 z-20 flex min-h-[44px] min-w-[44px] items-center justify-center text-lg text-pink-400 transition-colors hover:text-pink-600 sm:left-4 sm:top-3"
+          className="absolute left-3 top-3 z-20 flex min-h-[48px] min-w-[48px] items-center justify-center text-lg text-pink-400 transition-colors hover:text-pink-600"
           aria-label={muted ? "Unmute" : "Mute"}
           title={muted ? "Unmute" : "Mute"}
         >
           {muted ? "♪̶" : "♪"}
         </button>
 
-        <div className="relative w-full max-w-[92vw] rounded-xl bg-[#2a1a26] p-2 sm:max-w-[640px] sm:p-4">
-          <div className="mb-2 flex items-center justify-between font-mono text-sm uppercase tracking-widest text-pink-400">
+        <div className="relative w-full max-w-full rounded-xl bg-[#2a1a26] p-2 pt-12 sm:max-w-[640px] sm:p-4 sm:pt-14">
+          <div className="mb-2 flex items-center justify-between font-mono text-[15px] uppercase tracking-widest text-pink-400 md:text-sm">
             <span>score {scoreRef.current}</span>
             <span>songs found: {songsFoundRef.current} / 5</span>
           </div>
@@ -772,7 +772,7 @@ function MazeGame({
                 </p>
                 <button
                   onClick={resetGame}
-                  className="mt-4 flex min-h-[44px] items-center rounded-full bg-pink-400 px-6 py-2 text-sm font-medium text-white shadow transition-transform hover:scale-105"
+                  className="mt-4 flex min-h-[48px] items-center rounded-full bg-pink-400 px-6 py-2 text-[15px] font-medium text-white shadow transition-transform hover:scale-105 md:text-sm"
                 >
                   try again ♡
                 </button>
@@ -792,13 +792,13 @@ function MazeGame({
                     href={SPOTIFY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[44px] items-center rounded-full bg-pink-400 px-5 py-2 text-sm font-medium text-white shadow transition-transform hover:scale-105"
+                    className="flex min-h-[48px] items-center rounded-full bg-pink-400 px-5 py-2 text-[15px] font-medium text-white shadow transition-transform hover:scale-105 md:text-sm"
                   >
                     listen on spotify
                   </a>
                   <button
                     onClick={resetGame}
-                    className="flex min-h-[44px] items-center rounded-full bg-white px-5 py-2 text-sm font-medium text-pink-400 shadow ring-1 ring-pink-200 transition-transform hover:scale-105"
+                    className="flex min-h-[48px] items-center rounded-full bg-white px-5 py-2 text-[15px] font-medium text-pink-400 shadow ring-1 ring-pink-200 transition-transform hover:scale-105 md:text-sm"
                   >
                     play again ♡
                   </button>
@@ -807,14 +807,14 @@ function MazeGame({
             )}
           </div>
 
-          <p className="mt-2 text-center text-sm text-slate-400">
+          <p className="mt-2 text-center text-[15px] text-slate-400 md:text-sm">
             hold arrow keys or WASD to move • collect dots & songs • avoid the 👿 clouds
           </p>
 
-          <div className="mt-4 grid select-none grid-cols-3 gap-3 md:hidden">
+          <div className="mt-4 grid select-none grid-cols-3 gap-4 md:hidden">
             <div />
             <button
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-pink-900/60 text-pink-200 shadow active:bg-pink-800"
+              className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-pink-900/60 text-pink-200 shadow active:bg-pink-800"
               onPointerDown={() => pushHeldButton("up")}
               onPointerUp={() => removeHeldButton("up")}
               onPointerLeave={() => removeHeldButton("up")}
@@ -824,7 +824,7 @@ function MazeGame({
             </button>
             <div />
             <button
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-pink-900/60 text-pink-200 shadow active:bg-pink-800"
+              className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-pink-900/60 text-pink-200 shadow active:bg-pink-800"
               onPointerDown={() => pushHeldButton("left")}
               onPointerUp={() => removeHeldButton("left")}
               onPointerLeave={() => removeHeldButton("left")}
@@ -833,7 +833,7 @@ function MazeGame({
               ←
             </button>
             <button
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-pink-900/60 text-pink-200 shadow active:bg-pink-800"
+              className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-pink-900/60 text-pink-200 shadow active:bg-pink-800"
               onPointerDown={() => pushHeldButton("down")}
               onPointerUp={() => removeHeldButton("down")}
               onPointerLeave={() => removeHeldButton("down")}
@@ -842,7 +842,7 @@ function MazeGame({
               ↓
             </button>
             <button
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-pink-900/60 text-pink-200 shadow active:bg-pink-800"
+              className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-pink-900/60 text-pink-200 shadow active:bg-pink-800"
               onPointerDown={() => pushHeldButton("right")}
               onPointerUp={() => removeHeldButton("right")}
               onPointerLeave={() => removeHeldButton("right")}

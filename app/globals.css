@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fdfaf8;
+  --background: #fdeef4;
   --foreground: #3d3a3c;
   --color-primary: #e0568c;
   --color-soft: #f5c6d6;
@@ -20,11 +20,15 @@
   --font-body: var(--font-quicksand);
 }
 
+html,
 body {
-  background-color: #fdfaf8;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #fdeef4;
   color: #3d3a3c;
   font-family: var(--font-body), 'Quicksand', Arial, sans-serif;
-  overflow-x: hidden;
 }
 
 .section-label {
@@ -32,38 +36,57 @@ body {
   font-size: 0.8125rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8a8288;
+  color: #e89ab6;
 }
 
 .section-title {
   font-family: var(--font-script), cursive;
-  font-size: 2rem;
+  font-size: 2.5rem;
   line-height: 1.1;
-  color: #3d3a3c;
+  color: #e0568c;
+}
+
+@media (max-width: 639px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+  }
+
+  .body-text {
+    font-size: 1.125rem;
+  }
+
+  .section-label,
+  .meta-label {
+    font-size: 0.9375rem;
+  }
 }
 
 @media (min-width: 1024px) {
   .section-title {
-    font-size: 2.75rem;
+    font-size: 3.5rem;
   }
 }
 
 .section-subtitle {
   font-family: var(--font-body), 'Quicksand', sans-serif;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.7;
-  color: #8a8288;
+  color: #c4a0ad;
 }
 
 .card-title {
   font-family: var(--font-script), cursive;
-  font-size: 1.25rem;
-  color: #3d3a3c;
+  font-size: 1.5rem;
+  color: #e0568c;
 }
 
 .body-text {
   font-family: var(--font-body), 'Quicksand', sans-serif;
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
   line-height: 1.7;
   color: #3d3a3c;
 }
