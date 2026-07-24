@@ -2,7 +2,7 @@ import BouncingImage from "./BouncingImage";
 
 export default function Contact() {
   return (
-    <section className="relative z-10 overflow-hidden bg-[#fffafc] px-5 py-12 lg:py-24">
+    <section className="relative z-10 overflow-hidden bg-[#fffafc] px-4 py-14 lg:py-24">
       <BouncingImage
         src="/blahblah-Picsart-BackgroundRemover.png"
         width={70}
@@ -18,18 +18,18 @@ export default function Contact() {
           For collabs, features, or just to say hello
         </p>
 
-        <div className="mt-10 flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
+        <div className="mt-10 flex flex-row flex-wrap justify-center gap-4">
           <a
             href="https://www.tiktok.com/@dontwakeangel"
             target="_blank"
             rel="noopener noreferrer"
-            className="card-surface flex min-h-[48px] w-full items-center justify-center px-7 py-3 text-[15px] font-medium text-[#e0568c] hover:text-[#e0568c] sm:w-auto sm:min-h-[44px] md:text-sm"
+            className="card-surface inline-flex min-h-[44px] items-center px-7 py-3 text-sm font-medium text-[#e0568c] hover:text-[#e0568c]"
           >
             tiktok
           </a>
           <a
             href="#"
-            className="flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#e0568c] px-7 py-3 text-[15px] font-medium text-white shadow-md transition-colors hover:bg-[#c84a78] sm:w-auto sm:min-h-[44px] md:text-sm"
+            className="inline-flex min-h-[44px] items-center rounded-full bg-[#e0568c] px-7 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#c84a78]"
           >
             instagram
           </a>

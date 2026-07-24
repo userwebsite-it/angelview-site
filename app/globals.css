@@ -46,25 +46,6 @@ body {
   color: #e0568c;
 }
 
-@media (max-width: 639px) {
-  .section-title {
-    font-size: 2rem;
-  }
-
-  .card-title {
-    font-size: 1.25rem;
-  }
-
-  .body-text {
-    font-size: 1.125rem;
-  }
-
-  .section-label,
-  .meta-label {
-    font-size: 0.9375rem;
-  }
-}
-
 @media (min-width: 1024px) {
   .section-title {
     font-size: 3.5rem;
