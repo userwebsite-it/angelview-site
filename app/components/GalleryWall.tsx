@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import MazeGame from "./MazeGame";
 
@@ -198,6 +198,281 @@ function Crest() {
         click the frames to hear her songs ♡
       </p>
     </div>
+  );
+}
+
+function MobileRoom({
+  onSelectCover,
+  onOpenMusic,
+  onOpenGame,
+}: {
+  onSelectCover: (index: number) => void;
+  onOpenMusic: () => void;
+  onOpenGame: () => void;
+}) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState(1);
+
+  const DESIGN_WIDTH = 900;
+  const DESIGN_HEIGHT = 640;
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const h = el.clientHeight;
+      const s = h / DESIGN_HEIGHT;
+      setScale(s);
+      requestAnimationFrame(() => {
+        const scaledW = DESIGN_WIDTH * s;
+        const centerX = scaledW * 0.5; // cover1 sits at x = 50%
+        const maxScroll = Math.max(0, scaledW - el.clientWidth);
+        el.scrollLeft = Math.max(0, Math.min(centerX - el.clientWidth / 2, maxScroll));
+      });
+    };
+
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  return (
+    <>
+      <div
+        ref={containerRef}
+        className="relative z-0 h-[70vh] w-full overflow-x-auto overflow-y-hidden rounded-2xl shadow-2xl md:hidden"
+        style={{ WebkitOverflowScrolling: "touch" }}
+      >
+        <div className="pointer-events-none absolute left-0 top-0 z-20 h-full w-[30px] bg-gradient-to-r from-[#fdeef4] to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 z-20 h-full w-[30px] bg-gradient-to-l from-[#fdeef4] to-transparent" />
+
+        <div
+          className="relative h-full flex-shrink-0"
+          style={{ width: DESIGN_WIDTH * scale }}
+        >
+          <div
+            className="absolute left-0 top-0 flex flex-col"
+            style={{
+              width: DESIGN_WIDTH,
+              height: DESIGN_HEIGHT,
+              transform: `scale(${scale})`,
+              transformOrigin: "top left",
+            }}
+          >
+            {/* Wallpaper */}
+            <div
+              className="pointer-events-none absolute inset-0 z-0"
+              style={{
+                backgroundImage: "url('/wallpaper.png')",
+                backgroundRepeat: "repeat",
+                backgroundSize: "240px 400px",
+                filter: "saturate(1.2)",
+              }}
+              aria-hidden="true"
+            />
+            <div className="pointer-events-none absolute inset-0 z-[1] bg-[#fff0f5]/25" aria-hidden="true" />
+
+            {/* Wall with frames */}
+            <div className="gallery-wall pointer-events-none relative z-10 min-h-0 flex-1 overflow-hidden">
+              <Crest />
+
+              {WALL_LAYOUT.map((item) => {
+                if (item.id === "plaque") {
+                  return (
+                    <Plaque
+                      key={item.id}
+                      x={item.x}
+                      y={item.y}
+                      width={item.width!}
+                      rotation={item.rotation}
+                    />
+                  );
+                }
+
+                if (item.id === "socials") {
+                  return (
+                    <Frame
+                      key={item.id}
+                      x={item.x}
+                      y={item.y}
+                      height={item.height!}
+                      rotation={item.rotation}
+                      onClick={() => {}}
+                    >
+                      <div className="flex h-full flex-col items-center justify-center gap-1 bg-white p-2">
+                        <a
+                          href={SPOTIFY_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                          aria-label="Spotify"
+                        >
+                          <SpotifyIcon className="h-4 w-4 md:h-5 md:w-5" />
+                        </a>
+                        <a
+                          href={TIKTOK_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                          aria-label="TikTok"
+                        >
+                          <TikTokIcon className="h-4 w-4 md:h-5 md:w-5" />
+                        </a>
+                        <a
+                          href={INSTAGRAM_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                          aria-label="Instagram"
+                        >
+                          <InstagramIcon className="h-4 w-4 md:h-5 md:w-5" />
+                        </a>
+                      </div>
+                    </Frame>
+                  );
+                }
+
+                if (item.id === "play") {
+                  return (
+                    <Frame
+                      key={item.id}
+                      x={item.x}
+                      y={item.y}
+                      height={item.height!}
+                      rotation={item.rotation}
+                      onClick={onOpenMusic}
+                    >
+                      <div className="flex h-full items-center justify-center bg-white">
+                        <button
+                          className="relative flex h-1/2 w-1/2 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#e0568c] text-white shadow-lg transition-transform hover:scale-110"
+                          aria-label="Play music"
+                        >
+                          <span className="ml-0.5 text-sm">▶</span>
+                        </button>
+                      </div>
+                    </Frame>
+                  );
+                }
+
+                const coverIndex = parseInt(item.id.replace("cover", ""), 10) - 1;
+                const isOval = item.id === "cover2" || item.id === "cover3" || item.id === "cover4";
+                const isOrnate = item.id === "cover1";
+
+                return (
+                  <Frame
+                    key={item.id}
+                    x={item.x}
+                    y={item.y}
+                    height={item.height!}
+                    rotation={item.rotation}
+                    shape={isOval ? "oval" : "rect"}
+                    ornate={isOrnate}
+                    badge
+                    onClick={() => onSelectCover(coverIndex)}
+                  >
+                    <CoverImage
+                      src={`/cover${coverIndex + 1}.png`}
+                      alt={`Cover ${coverIndex + 1}`}
+                    />
+                  </Frame>
+                );
+              })}
+            </div>
+
+            {/* Baseboard */}
+            <div
+              className="z-0 h-[10px] w-full flex-shrink-0"
+              style={{ background: BASEBOARD_BG }}
+            />
+
+            {/* Floor */}
+            <div
+              className="z-0 h-[90px] w-full flex-shrink-0"
+              style={{
+                backgroundColor: "#f1e7d4",
+                backgroundImage: FLOOR_TEXTURE,
+              }}
+            />
+
+            {/* Chair */}
+            <div className="pointer-events-none absolute bottom-[90px] left-0 z-[5] w-[18%]">
+              <img
+                src="/chair.png"
+                alt=""
+                className="h-auto max-h-[240px] w-full select-none object-bottom object-contain"
+                draggable={false}
+              />
+              <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
+              {/* Heart-frame sitting on the chair seat */}
+              <div className="pointer-events-auto absolute bottom-[45%] left-1/2 z-20 w-[93px] -translate-x-1/2 -rotate-5 origin-bottom">
+                <div
+                  className="pointer-events-none absolute -bottom-1 left-1/2 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/10 blur-[2px]"
+                  aria-hidden="true"
+                />
+                <Frame
+                  x={50}
+                  y={50}
+                  height={120}
+                  rotation={0}
+                  badge
+                  onClick={() => onSelectCover(5)}
+                >
+                  <CoverImage src="/cover6.png" alt="Cover 6" />
+                </Frame>
+              </div>
+            </div>
+
+            {/* Mannequin */}
+            <div className="pointer-events-none absolute bottom-[90px] right-[2%] z-[5] w-[15%]">
+              <img
+                src="/mannequin.png"
+                alt=""
+                className="h-auto max-h-[260px] w-full select-none object-bottom object-contain"
+                draggable={false}
+              />
+              <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
+            </div>
+
+            {/* Arcade cabinet */}
+            <div className="pointer-events-auto absolute bottom-[90px] left-[4%] z-[6] w-[34%] group">
+              <div className="relative h-full w-auto transition-transform duration-300 ease-out group-hover:scale-[1.04]">
+                <img
+                  src="/arcade.png"
+                  alt="Arcade cabinet"
+                  className="h-auto max-h-[230px] w-auto select-none object-bottom object-contain"
+                  draggable={false}
+                />
+                <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[70%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
+                <div
+                  className="pointer-events-none absolute top-[18%] left-1/2 z-20 h-[22%] w-[54%] -translate-x-1/2 rounded-sm bg-pink-400/20 animate-pulse shadow-[0_0_14px_rgba(236,72,153,0.65)] blur-[1px]"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute -top-10 left-1/2 z-30 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-white/95 px-2 py-1 text-sm text-pink-400 shadow group-hover:block md:block"
+                  style={{ fontFamily: "var(--font-script), cursive" }}
+                >
+                  play angel&apos;s maze ♡
+                </div>
+              </div>
+              <button
+                type="button"
+                className="absolute inset-0 cursor-pointer"
+                aria-label="Play angel's maze"
+                onClick={onOpenGame}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p
+        className="mt-3 text-center text-[0.85rem] text-[#e0568c] md:hidden"
+        style={{ fontFamily: "var(--font-script), cursive" }}
+      >
+        swipe to explore the room →
+      </p>
+    </>
   );
 }
 
@@ -421,218 +696,11 @@ export default function GalleryWall() {
         </div>
       </div>
 
-      {/* Mobile room layout */}
-      <div className="relative z-0 mx-auto flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl shadow-2xl md:hidden">
-        {/* Saturated wallpaper layer */}
-        <div
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            backgroundImage: "url('/wallpaper.png')",
-            backgroundRepeat: "repeat",
-            backgroundSize: "240px 400px",
-            filter: "saturate(1.2)",
-          }}
-          aria-hidden="true"
-        />
-        {/* Soft pink wallpaper overlay */}
-        <div className="pointer-events-none absolute inset-0 z-[1] bg-[#fff0f5]/25" aria-hidden="true" />
-
-        {/* Stacked frames */}
-        <div className="relative z-10 flex flex-col items-center gap-5 px-5 py-10">
-          <p
-            className="text-center text-[15px] text-[#8a8288]"
-            style={{ fontFamily: "var(--font-body), 'Quicksand', sans-serif" }}
-          >
-            tap a frame to listen ♡
-          </p>
-
-          <Frame
-            stacked
-            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
-            x={50}
-            y={50}
-            height={210}
-            rotation={-2}
-            shape="rect"
-            ornate
-            badge
-            onClick={() => setSelectedCover(0)}
-          >
-            <CoverImage src="/cover1.png" alt="Cover 1" />
-          </Frame>
-
-          <Frame
-            stacked
-            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
-            x={50}
-            y={50}
-            height={155}
-            rotation={2}
-            shape="oval"
-            badge
-            onClick={() => setSelectedCover(1)}
-          >
-            <CoverImage src="/cover2.png" alt="Cover 2" />
-          </Frame>
-
-          <Frame
-            stacked
-            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
-            x={50}
-            y={50}
-            height={150}
-            rotation={-2}
-            shape="oval"
-            badge
-            onClick={() => setSelectedCover(2)}
-          >
-            <CoverImage src="/cover3.png" alt="Cover 3" />
-          </Frame>
-
-          <Frame
-            stacked
-            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
-            x={50}
-            y={50}
-            height={150}
-            rotation={2}
-            shape="oval"
-            badge
-            onClick={() => setSelectedCover(3)}
-          >
-            <CoverImage src="/cover4.png" alt="Cover 4" />
-          </Frame>
-
-          <Frame
-            stacked
-            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
-            x={50}
-            y={50}
-            height={150}
-            rotation={-2}
-            shape="rect"
-            badge
-            onClick={() => setSelectedCover(4)}
-          >
-            <CoverImage src="/cover5.png" alt="Cover 5" />
-          </Frame>
-
-          <Frame
-            stacked
-            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
-            x={50}
-            y={50}
-            height={120}
-            rotation={2}
-            shape="rect"
-            badge
-            onClick={() => setSelectedCover(5)}
-          >
-            <CoverImage src="/cover6.png" alt="Cover 6" />
-          </Frame>
-
-          <Frame
-            stacked
-            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
-            x={50}
-            y={50}
-            height={135}
-            rotation={0}
-            onClick={() => {}}
-          >
-            <div className="flex h-full flex-row items-center justify-center gap-3 bg-white p-2">
-              <a
-                href={SPOTIFY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
-                aria-label="Spotify"
-              >
-                <SpotifyIcon className="h-5 w-5" />
-              </a>
-              <a
-                href={TIKTOK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
-                aria-label="TikTok"
-              >
-                <TikTokIcon className="h-5 w-5" />
-              </a>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
-                aria-label="Instagram"
-              >
-                <InstagramIcon className="h-5 w-5" />
-              </a>
-            </div>
-          </Frame>
-
-          <Frame
-            stacked
-            stackedClassName="w-[68vw] max-w-[320px] odd:-rotate-2 even:rotate-2"
-            x={50}
-            y={50}
-            height={135}
-            rotation={0}
-            onClick={() => setMusicOpen(true)}
-          >
-            <div className="flex h-full items-center justify-center bg-white">
-              <button
-                type="button"
-                className="relative flex h-1/2 w-1/2 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#e0568c] text-white shadow-lg transition-transform hover:scale-110"
-                aria-label="Play music"
-              >
-                <span className="ml-0.5 text-[15px]">▶</span>
-              </button>
-            </div>
-          </Frame>
-
-          <div className="w-[68vw] max-w-[320px]">
-            <Plaque x={50} y={50} width={200} rotation={0} stacked />
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setGameOpen(true)}
-            className="w-[45vw] max-w-[220px]"
-            aria-label="Play angel's maze"
-          >
-            <div className="relative transition-transform duration-300 ease-out hover:scale-[1.04]">
-              <img
-                src="/arcade.png"
-                alt="Arcade cabinet"
-                className="h-auto w-full select-none object-bottom object-contain"
-                draggable={false}
-              />
-              <div
-                className="pointer-events-none absolute top-[18%] left-1/2 z-20 h-[22%] w-[54%] -translate-x-1/2 rounded-sm bg-pink-400/20 animate-pulse shadow-[0_0_14px_rgba(236,72,153,0.65)] blur-[1px]"
-                aria-hidden="true"
-              />
-            </div>
-          </button>
-        </div>
-
-        {/* Baseboard */}
-        <div
-          className="z-0 h-[10px] w-full flex-shrink-0"
-          style={{
-            background: BASEBOARD_BG,
-          }}
-        />
-
-        {/* Floor */}
-        <div
-          className="z-0 h-[90px] w-full flex-shrink-0"
-          style={{
-            backgroundColor: "#f1e7d4",
-            backgroundImage: FLOOR_TEXTURE,
-          }}
-        />
-      </div>
+      <MobileRoom
+        onSelectCover={setSelectedCover}
+        onOpenMusic={() => setMusicOpen(true)}
+        onOpenGame={() => setGameOpen(true)}
+      />
 
       {/* Cover modal */}
       <Modal open={selectedCover !== null} onClose={() => setSelectedCover(null)}>

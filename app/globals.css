@@ -175,32 +175,6 @@ body {
   }
 }
 
-@media (max-width: 767px) {
-  .gallery-wall {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 1.25rem !important;
-    height: auto !important;
-    padding: 3.5rem 0.75rem 1.5rem !important;
-  }
-
-  .gallery-wall > .gallery-item {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    width: 100% !important;
-    transform: rotate(var(--item-rotate, 0deg)) !important;
-  }
-
-  .gallery-wall > .wall-crest {
-    position: absolute !important;
-    top: 0.5rem !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    width: 220px !important;
-  }
-}
-
 .gallery-item {
   transform: translate(-50%, -50%) rotate(var(--item-rotate, 0deg));
   transition: transform 0.3s ease-out;
