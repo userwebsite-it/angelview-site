@@ -53,7 +53,7 @@ function CoverImage({ src, alt }: { src: string; alt: string }) {
     <img
       src={imgSrc}
       alt={alt}
-      className="block h-full w-full object-cover object-center"
+      className="block !h-full !w-full object-cover object-top"
       onError={() => {
         if (!triedFallback) {
           const fallback = src.replace(/\.png$/i, ".jpg");
@@ -780,9 +780,8 @@ function Frame({
         style={{ transformOrigin: "center center" }}
       >
         <div
-          className="frame-inner frame-outer relative flex w-full overflow-hidden bg-[#f8f8f8]"
+          className="frame-inner frame-outer relative w-full overflow-hidden bg-[#f8f8f8]"
           style={{
-            aspectRatio,
             padding: "14px",
             border: ornate ? "8px solid #d1d5db" : "6px solid #d1d5db",
             borderRadius: isOval ? "50%" : "4px",
@@ -792,18 +791,18 @@ function Frame({
           }}
         >
           <div
-            className="frame-mat absolute inset-0 overflow-hidden bg-white"
+            className="relative aspect-[3/4] w-full overflow-hidden bg-white"
             style={{
               padding: "10px",
               borderRadius: isOval ? "50%" : "2px",
             }}
           >
             <div
-              className={`frame-image absolute inset-0 overflow-hidden ${
+              className={`absolute inset-[10px] overflow-hidden ${
                 isOval ? "rounded-[50%]" : "rounded-sm"
               }`}
             >
-              {children}
+              <div className="relative h-full w-full">{children}</div>
             </div>
           </div>
           {ornate && (
@@ -849,9 +848,8 @@ function Frame({
     >
       {/* Outer frame */}
       <div
-        className="frame-inner frame-outer relative flex overflow-hidden bg-[#f8f8f8]"
+        className="frame-inner frame-outer relative overflow-hidden bg-[#f8f8f8]"
         style={{
-          aspectRatio,
           padding: "14px",
           border: ornate ? "8px solid #d1d5db" : "6px solid #d1d5db",
           borderRadius: isOval ? "50%" : "4px",
@@ -860,20 +858,20 @@ function Frame({
             : "inset 0 0 8px rgba(0,0,0,0.10), 0 0 0 2px #f3f4f6, 0 10px 22px rgba(0,0,0,0.28)",
         }}
       >
-        {/* Inner mat */}
+        {/* Inner mat / photo area */}
         <div
-          className="frame-mat absolute inset-0 overflow-hidden bg-white"
+          className="relative aspect-[3/4] w-full overflow-hidden bg-white"
           style={{
             padding: "10px",
             borderRadius: isOval ? "50%" : "2px",
           }}
         >
           <div
-            className={`frame-image absolute inset-0 overflow-hidden ${
+            className={`absolute inset-[10px] overflow-hidden ${
               isOval ? "rounded-[50%]" : "rounded-sm"
             }`}
           >
-            {children}
+            <div className="relative h-full w-full">{children}</div>
           </div>
         </div>
         {ornate && (
