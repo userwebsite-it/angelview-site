@@ -53,7 +53,7 @@ function CoverImage({ src, alt }: { src: string; alt: string }) {
     <img
       src={imgSrc}
       alt={alt}
-      className="w-full h-full object-cover"
+      className="block h-full w-full object-cover object-center"
       onError={() => {
         if (!triedFallback) {
           const fallback = src.replace(/\.png$/i, ".jpg");
@@ -792,14 +792,14 @@ function Frame({
           }}
         >
           <div
-            className="frame-mat relative flex-1 overflow-hidden bg-white"
+            className="frame-mat absolute inset-0 overflow-hidden bg-white"
             style={{
               padding: "10px",
               borderRadius: isOval ? "50%" : "2px",
             }}
           >
             <div
-              className={`frame-image relative h-full w-full overflow-hidden ${
+              className={`frame-image absolute inset-0 overflow-hidden ${
                 isOval ? "rounded-[50%]" : "rounded-sm"
               }`}
             >
@@ -862,17 +862,16 @@ function Frame({
       >
         {/* Inner mat */}
         <div
-          className="frame-mat relative flex-1 overflow-hidden bg-white"
+          className="frame-mat absolute inset-0 overflow-hidden bg-white"
           style={{
             padding: "10px",
             borderRadius: isOval ? "50%" : "2px",
           }}
         >
           <div
-            className={`frame-image relative h-full w-full overflow-hidden ${
+            className={`frame-image absolute inset-0 overflow-hidden ${
               isOval ? "rounded-[50%]" : "rounded-sm"
             }`}
-            style={{ width: "100%", height: "100%" }}
           >
             {children}
           </div>
