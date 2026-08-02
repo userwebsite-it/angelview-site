@@ -44,7 +44,7 @@ const MAZE_MAP: string[] = [
 
 const COVER_TOKENS: { cover: number; title: string; audio: string; r: number; c: number }[] = [
   { cover: 1, title: "want2erase", audio: "/want2erase.mp3", r: 1, c: 1 },
-  { cover: 2, title: "rush", audio: "/rush.mp3", r: 1, c: 17 },
+  { cover: 2, title: "Rush", audio: "/rush.mp3", r: 1, c: 17 },
   { cover: 3, title: "pinky swear", audio: "/pinkyswear.mp3", r: 15, c: 1 },
   { cover: 4, title: "Capable", audio: "/capable.mp3", r: 15, c: 17 },
   { cover: 5, title: "parasite", audio: "/parasite.mp3", r: 8, c: 9 },

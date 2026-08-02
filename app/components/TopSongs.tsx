@@ -7,7 +7,7 @@ const TOP_SONGS = [
     url: "https://open.spotify.com/album/7gldbjrZSoU2VDkd8ouecm",
   },
   {
-    title: "rush",
+    title: "Rush",
     image: "/cover2.png",
     url: "https://open.spotify.com/album/3vp4Dm9i4YvTMTbvXIJIcc",
   },

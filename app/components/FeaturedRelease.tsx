@@ -31,7 +31,7 @@ export default function FeaturedRelease() {
 
           <div className="w-full max-w-xl text-center md:text-left">
             <h3 className="card-title mb-2">
-              rush
+              Rush
             </h3>
             <p className="meta-label mb-6 text-[#8a8288]">
               Single · 2026

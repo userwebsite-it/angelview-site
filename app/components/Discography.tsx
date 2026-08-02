@@ -4,7 +4,7 @@ const SPOTIFY_URL = "https://open.spotify.com/artist/20qltu5Cnhznb1ICESm3hn";
 
 const RELEASES = [
   {
-    title: "rush",
+    title: "Rush",
     type: "Single",
     year: 2026,
     image: "/cover2.png",

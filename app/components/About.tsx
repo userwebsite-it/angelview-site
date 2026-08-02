@@ -10,11 +10,9 @@ export default function About() {
         <LaceDivider className="mx-auto my-8" />
 
         <p className="body-text">
-          Hihi, I&apos;m Angel! I make music and artwork inspired by the things
-          I love. I create to express myself and turn my thoughts and
-          inspirations into something others can connect with. Every song is a
-          little piece of my world — dreamy, honest, and a bit fragile — and I
-          hope it makes you feel less alone.
+          hihi, i&apos;m angel! i make music and artwork inspired by the things
+          i love. i create to express myself and turn my thoughts and
+          inspirations into something others can connect with.
         </p>
       </div>
     </section>

@@ -9,7 +9,6 @@ export default function Contact() {
         speed={20}
         rotationSpeed={2}
         alt=""
-        className="opacity-30"
       />
       <div className="relative z-10 mx-auto max-w-xl text-center">
         <span className="section-label">get in touch</span>
@@ -28,7 +27,9 @@ export default function Contact() {
             tiktok
           </a>
           <a
-            href="#"
+            href="https://www.instagram.com/dontwakeangel"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#e0568c] px-7 py-3 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#c84a78] sm:w-auto sm:min-h-[44px]"
           >
             instagram

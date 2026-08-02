@@ -7,7 +7,7 @@ import MazeGame from "./MazeGame";
 
 const COVERS = [
   { id: 1, title: "want2erase", embed: "https://open.spotify.com/embed/album/7gldbjrZSoU2VDkd8ouecm" },
-  { id: 2, title: "rush", embed: "https://open.spotify.com/embed/album/3vp4Dm9i4YvTMTbvXIJIcc" },
+  { id: 2, title: "Rush", embed: "https://open.spotify.com/embed/album/3vp4Dm9i4YvTMTbvXIJIcc" },
   { id: 3, title: "pinky swear", embed: "https://open.spotify.com/embed/album/1oqBfT9nVCZ7c4VSHkRNvh" },
   { id: 4, title: "Capable", embed: "https://open.spotify.com/embed/album/5mYuuPv6BC8uXfyWCrgFqw" },
   { id: 5, title: "parasite", embed: "https://open.spotify.com/embed/album/0TcAvSe5Pp9UWA4zjRuLRW" },
@@ -16,15 +16,14 @@ const COVERS = [
 
 const SPOTIFY_URL = "https://open.spotify.com/artist/20qltu5Cnhznb1ICESm3hn";
 const TIKTOK_URL = "https://www.tiktok.com/@dontwakeangel";
-const INSTAGRAM_URL = "#";
+const INSTAGRAM_URL = "https://www.instagram.com/dontwakeangel";
 const WANT2ERASE_EMBED = "https://open.spotify.com/embed/album/7gldbjrZSoU2VDkd8ouecm";
 
 // EDIT x/y/height HERE to reposition frames
 const WALL_LAYOUT: { id: string; x: number; y: number; rotation: number; height?: number; width?: number }[] = [
-  { id: "socials", x: 30, y: 16, height: 135, rotation: 0 },
+  { id: "socials", x: 30, y: 16, height: 126, rotation: 0 },
   { id: "cover4", x: 84, y: 16, height: 150, rotation: 2 },
   { id: "cover3", x: 72, y: 38, height: 150, rotation: 1 },
-  { id: "cover5", x: 22, y: 18, height: 150, rotation: -2 },
   { id: "cover2", x: 24, y: 45, height: 155, rotation: -1.5 },
   { id: "cover1", x: 50, y: 42, height: 210, rotation: 0 },
   { id: "play", x: 82, y: 62, height: 135, rotation: -1 },
@@ -143,6 +142,40 @@ function Modal({
         <div className="rounded-2xl p-5 pt-10 sm:p-8 sm:pt-12">
           {children}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function HangingSign() {
+  return (
+    <div className="mx-auto mb-4 w-full text-center md:mb-6" style={{ maxWidth: "320px" }} aria-hidden="true">
+      {/* nails */}
+      <div className="mx-auto flex justify-between" style={{ width: "260px" }}>
+        <span className="inline-block h-2 w-2 rounded-full bg-[#c9a48f] shadow-sm" />
+        <span className="inline-block h-2 w-2 rounded-full bg-[#c9a48f] shadow-sm" />
+      </div>
+      {/* hanging strings */}
+      <svg width="260" height="20" className="mx-auto block" aria-hidden="true">
+        <line x1="10" y1="0" x2="55" y2="20" stroke="#c9a48f" strokeWidth="1.5" />
+        <line x1="250" y1="0" x2="205" y2="20" stroke="#c9a48f" strokeWidth="1.5" />
+      </svg>
+      {/* ribbon plaque */}
+      <div
+        className="mx-auto flex items-center justify-center px-5 py-2.5 shadow-md"
+        style={{
+          background: "linear-gradient(180deg, #fffaf6 0%, #f6e3d3 100%)",
+          border: "3px solid #e0b98f",
+          borderRadius: "4px",
+          width: "320px",
+        }}
+      >
+        <span
+          className="whitespace-nowrap text-[1.4rem] leading-none text-[#e0568c]"
+          style={{ fontFamily: "var(--font-script), cursive" }}
+        >
+          click the frames to sample ♡
+        </span>
       </div>
     </div>
   );
@@ -300,33 +333,33 @@ function MobileRoom({
                       rotation={item.rotation}
                       onClick={() => {}}
                     >
-                      <div className="flex h-full flex-col items-center justify-center gap-1 bg-white p-2">
+                      <div className="flex h-full flex-col items-center justify-center gap-1 bg-white p-1">
                         <a
                           href={SPOTIFY_URL}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                          className="flex h-[18px] w-[18px] items-center justify-center rounded-full text-[#8a8288] transition-colors hover:bg-pink-50 hover:text-[#e0568c]"
                           aria-label="Spotify"
                         >
-                          <SpotifyIcon className="h-4 w-4 md:h-5 md:w-5" />
+                          <SpotifyIcon className="h-3 w-3" />
                         </a>
                         <a
                           href={TIKTOK_URL}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                          className="flex h-[18px] w-[18px] items-center justify-center rounded-full text-[#8a8288] transition-colors hover:bg-pink-50 hover:text-[#e0568c]"
                           aria-label="TikTok"
                         >
-                          <TikTokIcon className="h-4 w-4 md:h-5 md:w-5" />
+                          <TikTokIcon className="h-3 w-3" />
                         </a>
                         <a
                           href={INSTAGRAM_URL}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                          className="flex h-[18px] w-[18px] items-center justify-center rounded-full text-[#8a8288] transition-colors hover:bg-pink-50 hover:text-[#e0568c]"
                           aria-label="Instagram"
                         >
-                          <InstagramIcon className="h-4 w-4 md:h-5 md:w-5" />
+                          <InstagramIcon className="h-3 w-3" />
                         </a>
                       </div>
                     </Frame>
@@ -380,87 +413,90 @@ function MobileRoom({
               })}
             </div>
 
-            {/* Baseboard */}
-            <div
-              className="z-0 h-[10px] w-full flex-shrink-0"
-              style={{ background: BASEBOARD_BG }}
-            />
-
-            {/* Floor */}
-            <div
-              className="z-0 h-[90px] w-full flex-shrink-0"
-              style={{
-                backgroundColor: "#f1e7d4",
-                backgroundImage: FLOOR_TEXTURE,
-              }}
-            />
-
-            {/* Chair */}
-            <div className="pointer-events-none absolute bottom-[90px] left-0 z-[5] w-[18%]">
-              <img
-                src="/chair.png"
-                alt=""
-                className="h-auto max-h-[240px] w-full select-none object-bottom object-contain"
-                draggable={false}
+            {/* Baseboard + floor + furniture: own positioning context so furniture bases anchor to the floor, not the (flex-grown) wall */}
+            <div className="relative z-0 flex-shrink-0">
+              {/* Baseboard */}
+              <div
+                className="z-0 h-[10px] w-full"
+                style={{ background: BASEBOARD_BG }}
               />
-              <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
-              {/* Heart-frame sitting on the chair seat */}
-              <div className="pointer-events-auto absolute bottom-[45%] left-1/2 z-20 w-[93px] -translate-x-1/2 -rotate-5 origin-bottom">
-                <div
-                  className="pointer-events-none absolute -bottom-1 left-1/2 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/10 blur-[2px]"
-                  aria-hidden="true"
-                />
-                <Frame
-                  x={50}
-                  y={50}
-                  height={120}
-                  rotation={0}
-                  badge
-                  onClick={() => onSelectCover(5)}
-                >
-                  <CoverImage src="/cover6.png" alt="Cover 6" />
-                </Frame>
-              </div>
-            </div>
 
-            {/* Mannequin */}
-            <div className="pointer-events-none absolute bottom-[90px] right-[2%] z-[5] w-[15%]">
-              <img
-                src="/mannequin.png"
-                alt=""
-                className="h-auto max-h-[260px] w-full select-none object-bottom object-contain"
-                draggable={false}
+              {/* Floor */}
+              <div
+                className="z-0 h-[90px] w-full"
+                style={{
+                  backgroundColor: "#f1e7d4",
+                  backgroundImage: FLOOR_TEXTURE,
+                }}
               />
-              <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
-            </div>
 
-            {/* Arcade cabinet */}
-            <div className="pointer-events-auto absolute bottom-[90px] left-[4%] z-[6] w-[34%] group">
-              <div className="relative h-full w-auto transition-transform duration-300 ease-out group-hover:scale-[1.04]">
+              {/* Chair */}
+              <div className="pointer-events-none absolute bottom-[80px] left-0 z-[5] w-[18%]">
                 <img
-                  src="/arcade.png"
-                  alt="Arcade cabinet"
-                  className="h-auto max-h-[230px] w-auto select-none object-bottom object-contain"
+                  src="/chair.png"
+                  alt=""
+                  className="h-auto max-h-[240px] w-full select-none object-bottom object-contain"
                   draggable={false}
                 />
-                <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[70%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
-                <div
-                  className="pointer-events-none absolute top-[18%] left-1/2 z-20 h-[22%] w-[54%] -translate-x-1/2 rounded-sm bg-pink-400/20 animate-pulse shadow-[0_0_14px_rgba(236,72,153,0.65)] blur-[1px]"
-                  aria-hidden="true"
-                />
-                <div
-                  className="pointer-events-none absolute -top-10 left-1/2 z-30 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-white/95 px-2 py-1 text-sm text-pink-400 shadow group-hover:block md:block"
-                  style={{ fontFamily: "var(--font-script), cursive" }}
-                >
-                  play angel&apos;s maze ♡
+                <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/10 blur-[3px]" aria-hidden="true" />
+                {/* Heart-frame leaning on the corner of the chair seat */}
+                <div className="pointer-events-auto absolute bottom-[20%] left-[calc(70%+35px)] z-20 w-[64px] -translate-x-1/2 -rotate-5 origin-bottom">
+                  <div
+                    className="pointer-events-none absolute -bottom-1 left-1/2 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/10 blur-[2px]"
+                    aria-hidden="true"
+                  />
+                  <Frame
+                    x={50}
+                    y={50}
+                    height={120}
+                    rotation={0}
+                    badge
+                    onClick={() => onSelectCover(5)}
+                  >
+                    <CoverImage src="/cover6.png" alt="Cover 6" />
+                  </Frame>
                 </div>
               </div>
-              <button
-                type="button"
-                className="absolute inset-0 cursor-pointer"
-                aria-label="Play angel's maze"
-                onClick={onOpenGame}
-              />
+
+              {/* Mannequin */}
+              <div className="pointer-events-none absolute bottom-[80px] right-[2%] z-[5] w-[15%]">
+                <img
+                  src="/mannequin.png"
+                  alt=""
+                  className="h-auto max-h-[260px] w-full select-none object-bottom object-contain"
+                  draggable={false}
+                />
+                <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/10 blur-[3px]" aria-hidden="true" />
+              </div>
+
+              {/* Arcade cabinet */}
+              <div className="pointer-events-auto absolute bottom-[80px] left-[4%] z-[6] w-[34%] group">
+                <div className="relative h-full w-auto transition-transform duration-300 ease-out group-hover:scale-[1.04]">
+                  <img
+                    src="/arcade.png"
+                    alt="Arcade cabinet"
+                    className="h-auto max-h-[230px] w-auto select-none object-bottom object-contain"
+                    draggable={false}
+                  />
+                  <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[70%] -translate-x-1/2 rounded-full bg-black/10 blur-[3px]" aria-hidden="true" />
+                  <div
+                    className="pointer-events-none absolute top-[18%] left-1/2 z-20 h-[22%] w-[54%] -translate-x-1/2 rounded-sm bg-pink-400/20 animate-pulse shadow-[0_0_14px_rgba(236,72,153,0.65)] blur-[1px]"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="pointer-events-none absolute -top-10 left-1/2 z-30 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-white/95 px-2 py-1 text-sm text-pink-400 shadow group-hover:block md:block"
+                    style={{ fontFamily: "var(--font-script), cursive" }}
+                  >
+                    play angel&apos;s maze ♡
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="absolute inset-0 cursor-pointer"
+                  aria-label="Play angel's maze"
+                  onClick={onOpenGame}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -486,6 +522,8 @@ export default function GalleryWall() {
     <section
       className="relative flex h-auto w-full flex-col px-4 py-6 md:py-10"
     >
+      <HangingSign />
+
       <div
         className="relative z-0 mx-auto hidden h-auto min-h-[520px] w-full max-w-6xl flex-col overflow-hidden rounded-2xl shadow-2xl md:flex md:min-h-[640px]"
       >
@@ -530,33 +568,33 @@ export default function GalleryWall() {
                   rotation={item.rotation}
                   onClick={() => {}}
                 >
-                  <div className="flex h-full flex-col items-center justify-center gap-1 bg-white p-2">
+                  <div className="flex h-full flex-col items-center justify-center gap-1 bg-white p-1">
                     <a
                       href={SPOTIFY_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                      className="flex h-[18px] w-[18px] items-center justify-center rounded-full text-[#8a8288] transition-colors hover:bg-pink-50 hover:text-[#e0568c]"
                       aria-label="Spotify"
                     >
-                      <SpotifyIcon className="h-4 w-4 md:h-5 md:w-5" />
+                      <SpotifyIcon className="h-3 w-3" />
                     </a>
                     <a
                       href={TIKTOK_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                      className="flex h-[18px] w-[18px] items-center justify-center rounded-full text-[#8a8288] transition-colors hover:bg-pink-50 hover:text-[#e0568c]"
                       aria-label="TikTok"
                     >
-                      <TikTokIcon className="h-4 w-4 md:h-5 md:w-5" />
+                      <TikTokIcon className="h-3 w-3" />
                     </a>
                     <a
                       href={INSTAGRAM_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#8a8288] transition-colors hover:text-[#e0568c]"
+                      className="flex h-[18px] w-[18px] items-center justify-center rounded-full text-[#8a8288] transition-colors hover:bg-pink-50 hover:text-[#e0568c]"
                       aria-label="Instagram"
                     >
-                      <InstagramIcon className="h-4 w-4 md:h-5 md:w-5" />
+                      <InstagramIcon className="h-3 w-3" />
                     </a>
                   </div>
                 </Frame>
@@ -610,89 +648,92 @@ export default function GalleryWall() {
           })}
         </div>
 
-        {/* Baseboard */}
-        <div
-          className="z-0 h-[10px] w-full flex-shrink-0 md:h-[14px]"
-          style={{
-            background: BASEBOARD_BG,
-          }}
-        />
-
-        {/* Floor */}
-        <div
-          className="z-0 h-[90px] w-full flex-shrink-0 md:h-[110px]"
-          style={{
-            backgroundColor: "#f1e7d4",
-            backgroundImage: FLOOR_TEXTURE,
-          }}
-        />
-
-        {/* Chair */}
-        <div className="pointer-events-none absolute bottom-[90px] left-0 z-[5] hidden max-w-[18%] sm:bottom-[100px] sm:block sm:max-w-[14%] md:bottom-[110px] md:max-w-[11%]">
-          <img
-            src="/chair.png"
-            alt=""
-            className="h-auto max-h-[240px] w-full select-none object-bottom object-contain"
-            draggable={false}
+        {/* Baseboard + floor + furniture: own positioning context so furniture bases anchor to the floor, not the (flex-grown) wall */}
+        <div className="relative z-0 flex-shrink-0">
+          {/* Baseboard */}
+          <div
+            className="z-0 h-[10px] w-full md:h-[14px]"
+            style={{
+              background: BASEBOARD_BG,
+            }}
           />
-          <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
-          {/* Heart-frame sitting on the chair seat */}
-          <div className="pointer-events-auto absolute bottom-[45%] left-1/2 z-20 w-[93px] -translate-x-1/2 -rotate-5 origin-bottom">
-            <div
-              className="pointer-events-none absolute -bottom-1 left-1/2 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/10 blur-[2px]"
-              aria-hidden="true"
-            />
-            <Frame
-              x={50}
-              y={50}
-              height={120}
-              rotation={0}
-              badge
-              onClick={() => setSelectedCover(5)}
-            >
-              <CoverImage src="/cover6.png" alt="Cover 6" />
-            </Frame>
-          </div>
-        </div>
 
-        {/* Mannequin */}
-        <div className="pointer-events-none absolute bottom-[90px] right-[2%] z-[5] hidden max-w-[15%] sm:bottom-[100px] sm:block sm:max-w-[11%] md:bottom-[110px] md:max-w-[9%]">
-          <img
-            src="/mannequin.png"
-            alt=""
-            className="h-auto max-h-[260px] w-full select-none object-bottom object-contain"
-            draggable={false}
+          {/* Floor */}
+          <div
+            className="z-0 h-[90px] w-full md:h-[110px]"
+            style={{
+              backgroundColor: "#f1e7d4",
+              backgroundImage: FLOOR_TEXTURE,
+            }}
           />
-          <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
-        </div>
 
-        {/* Arcade cabinet */}
-        <div className="pointer-events-auto absolute bottom-[90px] left-[4%] z-[6] block max-h-[150px] max-w-[34%] sm:bottom-[100px] sm:left-[8%] sm:max-h-[190px] sm:max-w-[28%] md:bottom-[110px] md:left-[14%] md:max-h-[230px] md:max-w-[22%] group">
-          <div className="relative h-full w-auto transition-transform duration-300 ease-out group-hover:scale-[1.04]">
+          {/* Chair */}
+          <div className="pointer-events-none absolute bottom-[80px] left-0 z-[5] hidden max-w-[18%] sm:bottom-[80px] sm:block sm:max-w-[14%] md:bottom-[100px] md:max-w-[11%]">
             <img
-              src="/arcade.png"
-              alt="Arcade cabinet"
-              className="h-auto max-h-[230px] w-auto select-none object-bottom object-contain"
+              src="/chair.png"
+              alt=""
+              className="h-auto max-h-[240px] w-full select-none object-bottom object-contain"
               draggable={false}
             />
-            <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[70%] -translate-x-1/2 rounded-full bg-black/[0.12] blur-[2px]" aria-hidden="true" />
-            <div
-              className="pointer-events-none absolute top-[18%] left-1/2 z-20 h-[22%] w-[54%] -translate-x-1/2 rounded-sm bg-pink-400/20 animate-pulse shadow-[0_0_14px_rgba(236,72,153,0.65)] blur-[1px]"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -top-10 left-1/2 z-30 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-white/95 px-2 py-1 text-sm text-pink-400 shadow group-hover:block"
-              style={{ fontFamily: "var(--font-script), cursive" }}
-            >
-              play angel&apos;s maze ♡
+            <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/10 blur-[3px]" aria-hidden="true" />
+            {/* Heart-frame leaning on the corner of the chair seat */}
+            <div className="pointer-events-auto absolute bottom-[20%] left-[calc(70%+35px)] z-20 w-[64px] -translate-x-1/2 -rotate-5 origin-bottom">
+              <div
+                className="pointer-events-none absolute -bottom-1 left-1/2 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/10 blur-[2px]"
+                aria-hidden="true"
+              />
+              <Frame
+                x={50}
+                y={50}
+                height={120}
+                rotation={0}
+                badge
+                onClick={() => setSelectedCover(5)}
+              >
+                <CoverImage src="/cover6.png" alt="Cover 6" />
+              </Frame>
             </div>
           </div>
-          <button
-            type="button"
-            className="absolute inset-0 cursor-pointer"
-            aria-label="Play angel's maze"
-            onClick={() => setGameOpen(true)}
-          />
+
+          {/* Mannequin */}
+          <div className="pointer-events-none absolute bottom-[80px] right-[2%] z-[5] hidden max-w-[15%] sm:bottom-[80px] sm:block sm:max-w-[11%] md:bottom-[100px] md:max-w-[9%]">
+            <img
+              src="/mannequin.png"
+              alt=""
+              className="h-auto max-h-[260px] w-full select-none object-bottom object-contain"
+              draggable={false}
+            />
+            <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[60%] -translate-x-1/2 rounded-full bg-black/10 blur-[3px]" aria-hidden="true" />
+          </div>
+
+          {/* Arcade cabinet */}
+          <div className="pointer-events-auto absolute bottom-[80px] left-[4%] z-[6] block max-h-[150px] max-w-[34%] sm:bottom-[80px] sm:left-[8%] sm:max-h-[190px] sm:max-w-[28%] md:bottom-[100px] md:left-[14%] md:max-h-[230px] md:max-w-[22%] group">
+            <div className="relative h-full w-auto transition-transform duration-300 ease-out group-hover:scale-[1.04]">
+              <img
+                src="/arcade.png"
+                alt="Arcade cabinet"
+                className="h-auto max-h-[230px] w-auto select-none object-bottom object-contain"
+                draggable={false}
+              />
+              <div className="pointer-events-none absolute -bottom-1 left-1/2 z-10 h-2 w-[70%] -translate-x-1/2 rounded-full bg-black/10 blur-[3px]" aria-hidden="true" />
+              <div
+                className="pointer-events-none absolute top-[18%] left-1/2 z-20 h-[22%] w-[54%] -translate-x-1/2 rounded-sm bg-pink-400/20 animate-pulse shadow-[0_0_14px_rgba(236,72,153,0.65)] blur-[1px]"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute -top-10 left-1/2 z-30 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-white/95 px-2 py-1 text-sm text-pink-400 shadow group-hover:block"
+                style={{ fontFamily: "var(--font-script), cursive" }}
+              >
+                play angel&apos;s maze ♡
+              </div>
+            </div>
+            <button
+              type="button"
+              className="absolute inset-0 cursor-pointer"
+              aria-label="Play angel's maze"
+              onClick={() => setGameOpen(true)}
+            />
+          </div>
         </div>
       </div>
 
